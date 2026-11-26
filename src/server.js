@@ -7,7 +7,7 @@ const app = express();
 const PORT = 3000;
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, '..', 'public')));
+app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 // Sem login nem salvamento entre sessões (fora do escopo): um aluno só, em memória
 let aluno = createStudent();
