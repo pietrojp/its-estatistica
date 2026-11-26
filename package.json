@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/pietrojp/its-estatistica/issues"
   },
-  "homepage": "https://github.com/pietrojp/its-estatistica#readme"
+  "homepage": "https://github.com/pietrojp/its-estatistica#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
 }
