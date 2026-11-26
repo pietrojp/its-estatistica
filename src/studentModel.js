@@ -6,10 +6,10 @@ const INITIAL_SCORE = 0;
 
 // Pontos de cada evento (tabela da seção 3 do pré-projeto)
 const EVENTOS = {
-  diagnostico_acerto: 25,
+  diagnostico_acerto: 35,
   diagnostico_erro: 0,
   chat_acerto_primeira: 15,
-  chat_acerto_dica: 7,
+  chat_acerto_dica: 10,
   chat_erro_apos_dica: -5
 };
 
