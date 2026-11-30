@@ -358,13 +358,26 @@ function mostraLacunas(id, depois){
     if (pts) ganha(id, pts);
   };
   $("lPula").onclick = () => { fechaApoio(); depois(); };
+  const revelar = () => {
+    sels.forEach(s => { s.value = L.lacunas[+s.dataset.i].resposta; s.disabled = true; s.classList.add("certo"); s.classList.remove("errado"); });
+    if ($("lVer")) $("lVer").remove();
+    dado("Sem problema, essas lacunas pegam muita gente. Deixei o preenchimento certo na tela, vale ler a explicação.", "guia");
+    termina(0, "Aqui está o caminho:");
+  };
   $("lOk").onclick = () => {
     tent++; let certas = 0;
     sels.forEach(s => { const ok = s.value === L.lacunas[+s.dataset.i].resposta; s.classList.toggle("certo", ok); s.classList.toggle("errado", !ok); if (ok) certas++; });
-    if (certas === sels.length){ dado(`Lacunas completas! <b>+${R.lacuna_acerto} pontos</b>.${tent > 1 ? " E você corrigiu sozinho, isso é aprender de verdade." : ""}`, "ok"); termina(tent <= 2 ? R.lacuna_acerto : 0, "✅ Tudo certo!"); }
-    else if (tent < 2) $("lFb").innerHTML = `<div class="ins">Você acertou ${certas} de ${sels.length}. As marcadas em amarelo merecem outra olhada. Pode tentar de novo, sem pressa.</div>`;
-    else { sels.forEach(s => { s.value = L.lacunas[+s.dataset.i].resposta; s.disabled = true; s.classList.add("certo"); s.classList.remove("errado"); });
-      dado("Sem problema, essas lacunas pegam muita gente. Deixei o preenchimento certo na tela, vale ler a explicação.", "guia"); termina(0, "Aqui está o caminho:"); }
+    if (certas === sels.length){
+      if ($("lVer")) $("lVer").remove();
+      dado(`Lacunas completas! <b>+${R.lacuna_acerto} pontos</b>.${tent > 1 ? " E você corrigiu sozinho, isso é aprender de verdade." : ""}`, "ok");
+      termina(R.lacuna_acerto, "✅ Tudo certo!");
+    } else {
+      $("lFb").innerHTML = `<div class="ins">Você acertou ${certas} de ${sels.length}. As marcadas em amarelo merecem outra olhada. Pode tentar de novo quantas vezes quiser!</div>`;
+      if (!$("lVer")) {
+        const b = document.createElement("button"); b.id = "lVer"; b.className = "sec"; b.textContent = "Ver resposta"; b.onclick = revelar;
+        el.querySelector(".row").appendChild(b);
+      }
+    }
   };
   el.scrollIntoView({behavior:"smooth", block:"nearest"});
 }
@@ -441,6 +454,12 @@ $("bEnviar").onclick = async () => {
     ofereceApoio(af || "neutro", true);
   }
   barra();
+};
+$("resp").onkeydown = e => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    if (!$("bEnviar").disabled) $("bEnviar").click();
+  }
 };
 function fimPergunta(){
   S.usadas.add(S.q.id); S.fim = true; S.perguntas++; $("bDica").disabled = true; $("bProx").hidden = false; barra(); verificaMeta();
