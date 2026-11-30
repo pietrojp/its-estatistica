@@ -60,7 +60,7 @@ app.post('/api/avaliar', async (req, res) => {
     if (avaliacao.resultado === 'correta') {
       evento = usou_dica ? 'chat_acerto_dica' : 'chat_acerto_primeira';
     } else if (usou_dica || Number(tentativa) >= 2) {
-      evento = 'chat_erro_apos_dica';
+      evento = 'chat_erro_apos_dica'; // 0 pontos: errar não pune, só encerra a pergunta com a solução
     }
     // Se errou na 1ª tentativa sem dica (!usou_dica), a nota ainda não muda: o tutor dá a dica antes da solução.
 
@@ -71,6 +71,9 @@ app.post('/api/avaliar', async (req, res) => {
     return res.json({
       resultado: avaliacao.resultado,
       motivo: avaliacao.motivo,
+      acertou: avaliacao.acertou,
+      pergunta_guia: avaliacao.pergunta_guia,
+      estado_afetivo: avaliacao.estado_afetivo,
       evento,
       nota: estadoConceito.nota,
       estado: estadoConceito.estado

@@ -10,7 +10,8 @@ const EVENTOS = {
   diagnostico_erro: 0,
   chat_acerto_primeira: 15,
   chat_acerto_dica: 10,
-  chat_erro_apos_dica: -5
+  chat_erro_apos_dica: 0, // decisão de design: errar não tira pontos (motivação)
+  lacuna_acerto: 8        // atividade de completar lacunas, 1x por conceito
 };
 
 // Limiares: < 30 iniciante, 30 a 69 em progresso, >= 70 dominado

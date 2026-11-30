@@ -80,13 +80,36 @@ textarea:focus{border-color:var(--p);outline:none;box-shadow:0 0 0 3px rgba(79,7
 #eNota{font-size:13px;color:var(--tx2);margin-top:6px}
 #eBanner .banner{background:#D1FAE5;border-color:#10B981;color:#064E3B;animation:fade .4s ease}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<header><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i>ITS · Estatística Descritiva e EDA<small>Tutor inteligente</small></header>
+
+/* ===== v2: Dado, apoio, metas ===== */
+[hidden]{display:none!important}
+.who{display:block;font:700 11px Inter,sans-serif;color:var(--p);margin-bottom:2px;letter-spacing:.4px;text-transform:uppercase}
+.guia{background:#EDE9FE;border:1px solid #A78BFA}.sol{background:#F0F9FF;border:1px solid #7DD3FC}
+.m.opts{background:none;padding:0;max-width:100%;display:flex;flex-wrap:wrap;gap:6px}
+.m.opts button{font-size:13px;padding:8px 13px}.m.opts button.pick{outline:2px solid var(--p)}
+.apoio{background:#F0FDFA;border:1px solid #99F6E4;border-radius:14px;padding:16px 18px;margin-top:14px}
+.apoio h4{color:#0F766E}.apoio .hint{font-size:13px;color:var(--tx2);margin:0 0 8px}
+.apoio ol{padding-left:20px;margin:8px 0}.apoio li{margin:6px 0;animation:fade .25s ease}
+.apoio .ins{background:#fff;border-left:4px solid var(--ac);padding:8px 12px;border-radius:8px;margin:10px 0;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cloze{font-size:16px;line-height:2.1}
+select.blank{font:600 14px Inter,sans-serif;padding:4px 8px;border:2px solid #A5B4FC;border-radius:8px;background:#fff;color:var(--tx)}
+select.blank.certo{border-color:#10B981;background:#D1FAE5}select.blank.errado{border-color:#F59E0B;background:#FEF3C7}
+.metaBox{background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:12px 16px;margin:10px 0;font-size:14px}
+.metaBox .bar{margin:6px 0}.metaE{font-size:13px;color:var(--tx2);margin-top:8px}
+.dadoMapa{background:#EEF2FF;border:1px solid #C7D2FE;border-radius:12px;padding:12px 16px;margin:10px 0;font-size:14.5px}
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0}
+.opc{text-align:left;display:block;background:#fff;color:var(--tx);border:2px solid #E0E7FF;font-weight:500;font-size:14px;padding:14px}
+.opc:hover:not(:disabled){background:#F5F7FF;color:var(--tx);border-color:var(--p)}
+.opc b{display:block;color:var(--pd);margin-bottom:4px}.opc small{color:var(--tx2);display:block;margin-top:4px}
+.tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#0F766E}
+</style><body>
+<header><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i>ITS · Estatística Descritiva e EDA<small>Tutor inteligente · com o Dado</small></header>
 <main>
 <section id="inicio">
  <div class="hero">
   <h2>Aprenda estatística descritiva e EDA no seu ritmo</h2>
-  <p>Um tutor que descobre o que você já sabe, mostra o mapa dos 12 conceitos e recomenda o próximo passo.</p>
+  <p>Oi, eu sou o Dado. Vou descobrir o que você já sabe, mostrar o mapa dos 12 conceitos e caminhar com você. Aqui, errar faz parte do caminho.</p>
   <button id="bIniciar" disabled>Carregando…</button> <span id="erroCarga" style="color:#FFE4E6;display:block;margin-top:10px"></span>
  </div>
  <div class="cards">
@@ -96,9 +119,9 @@ textarea:focus{border-color:var(--p);outline:none;box-shadow:0 0 0 3px rgba(79,7
  </div>
  <div class="steps"><h3>Como funciona</h3><ol>
   <li><b>1</b><h4>Diagnóstico</h4><p>6 questões rápidas.</p></li>
-  <li><b>2</b><h4>Mapa</h4><p>12 conceitos coloridos pelo seu nível.</p></li>
-  <li><b>3</b><h4>Estudo</h4><p>Perguntas e dicas, sem bloqueios.</p></li>
-  <li><b>4</b><h4>Recomendação</h4><p>O tutor indica o próximo passo.</p></li></ol>
+  <li><b>2</b><h4>Mapa e meta</h4><p>12 conceitos coloridos pelo seu nível e uma meta curta para hoje.</p></li>
+  <li><b>3</b><h4>Estudo</h4><p>Exemplo resolvido, lacunas e perguntas. Você escolhe por onde entrar.</p></li>
+  <li><b>4</b><h4>Próximo passo</h4><p>Você escolhe entre reforçar, seguir ou encarar um desafio.</p></li></ol>
   <p style="margin-top:14px">Sem login: o progresso vale só para esta sessão.</p></div>
 </section>
 
@@ -109,21 +132,25 @@ textarea:focus{border-color:var(--p);outline:none;box-shadow:0 0 0 3px rgba(79,7
 
 <section id="grafo" hidden>
  <h3>Mapa de conceitos</h3>
+ <div id="dadoMapa" class="dadoMapa"></div>
+ <div id="metaBox" class="metaBox"></div>
  <div class="leg"><span class="chip"><span style="background:#CBD5E1"></span>Iniciante (&lt; 30)</span><span class="chip"><span style="background:#FCD34D"></span>Em progresso (30–69)</span><span class="chip"><span style="background:#34D399"></span>Dominado (≥ 70)</span><span class="chip"><span style="background:#fff;border:3px solid #4F46E5"></span>Recomendado</span></div>
- <div id="rec" class="banner" hidden></div>
  <div id="svgBox"></div>
- <div id="painel">Clique em um conceito para ver detalhes e estudar.</div>
+ <h4 style="margin-top:18px">Escolha seu próximo passo</h4>
+ <div id="opcoes"></div>
+ <div id="painel">Ou clique em qualquer conceito do mapa para ver detalhes e estudar.</div>
 </section>
 
 <section id="estudo" hidden>
  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
   <h3 id="eTitulo" style="margin:0"></h3><button class="sec" id="bVoltar">← Voltar ao mapa</button></div>
- <div class="bar" style="margin:14px 0 0"><i id="eBar"></i></div><div id="eNota"></div>
+ <div class="bar" style="margin:14px 0 0"><i id="eBar"></i></div><div id="eNota"></div><div id="metaE" class="metaE"></div>
  <div id="eBanner"></div>
+ <div id="apoio" class="apoio" hidden></div>
  <div class="est">
   <div><h4>Conteúdo</h4><div id="eMat" class="mat"></div></div>
-  <div><h4>Pergunta</h4><div id="log" aria-live="polite"></div>
-   <textarea id="resp" placeholder="Digite sua resposta…" aria-label="Sua resposta"></textarea>
+  <div><h4>Conversa com o Dado</h4><div id="log" aria-live="polite"></div>
+   <textarea id="resp" placeholder="Digite sua resposta… (pode pensar em voz alta, o Dado gosta de ver seu raciocínio)" aria-label="Sua resposta"></textarea>
    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
     <button id="bEnviar">Enviar resposta</button><button class="sec" id="bDica"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Preciso de uma dica</button><button class="sec" id="bProx" hidden>Próxima pergunta →</button></div>
   </div></div>
@@ -131,31 +158,35 @@ textarea:focus{border-color:var(--p);outline:none;box-shadow:0 0 0 3px rgba(79,7
 </main>
 
 <script>
-/* ===== Configuração: endereço do servidor (Pietro) ===== */
-const API_URL = "/api/avaliar";   // POST {questao_id, resposta, usou_dica, tentativa} -> {resultado:"correta"|"incorreta", motivo}
+/* ===== Configuração ===== */
+const API_URL = "/api/avaliar";   // POST {questao_id, resposta, usou_dica, tentativa} -> {resultado, motivo, acertou, pergunta_guia, estado_afetivo}
 const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const pick = (arr, i) => arr[i % arr.length];
 const SH = {1:"Tipos de variável",2:"Tabela de frequências",3:"Medidas de posição",4:"Gráfico de barras",5:"Histograma",6:"Medidas de dispersão",7:"Boxplot",8:"Assimetria",9:"Outliers",10:"Escolha do gráfico",11:"Dispersão e correlação",12:"Correlação ≠ causalidade"};
-let D, R, S = {nota:{}, usadas:new Set(), di:0, dAcertos:0, conc:null, q:null, tent:0, dica:false, fim:true};
+let D, R, A, TN = "Dado";
+let S = {nota:{}, inicio:{}, usadas:new Set(), di:0, dAcertos:0, conc:null, q:null, tent:0, dica:false, fim:true,
+         meta:null, metaOk:false, perguntas:0, dominados:new Set(), lacunaFeita:new Set(), falhas:0, boasVindas:true, afeto:new Set()};
 
-/* Troca de tela com fade */
 function ir(id){ ["inicio","diag","grafo","estudo"].forEach(s => { $(s).hidden = s !== id; $(s).classList.remove("fade"); });
   void $(id).offsetWidth; $(id).classList.add("fade"); window.scrollTo({top:0}); }
 function matHTML(el, q){
   el.innerHTML = (q.material && q.material !== "Sem material." ? "<div>"+q.material+"</div>" : "<i>Sem material nesta pergunta.</i>")
     + (q.figura ? `<img src="${q.figura}" alt="Figura da questão ${q.id}">` : "");
 }
-/* Cores dos nós por nível de domínio */
 const cor = n => n >= R.limiar_dominado ? "#34D399" : n >= R.limiar_em_progresso ? "#FCD34D" : "#CBD5E1";
 const corTx = n => n >= R.limiar_dominado ? "#064E3B" : n >= R.limiar_em_progresso ? "#78350F" : "#334155";
 const clamp = n => Math.max(R.nota_min, Math.min(R.nota_max, n));
+const nomeC = id => D.conceitos.find(c => c.id === id).nome;
 
 /* ===== Início ===== */
 (async function(){
   try{
     D = await (await fetch("questoes.json")).json(); R = D.regras_modelo_aluno;
+    A = await (await fetch("apoio.json")).json(); TN = A.tutor.tutor_nome || "Dado";
     D.conceitos.forEach(c => S.nota[c.id] = 0);
     $("bIniciar").textContent = "Começar diagnóstico"; $("bIniciar").disabled = false;
-  }catch(e){ $("bIniciar").textContent = "Erro"; $("erroCarga").textContent = "Não foi possível carregar questoes.json. Abra via servidor (ex.: python -m http.server)."; }
+  }catch(e){ $("bIniciar").textContent = "Erro"; $("erroCarga").textContent = "Não foi possível carregar os arquivos do tutor. Abra via servidor (npm start / node src/server.js)."; }
 })();
 $("bIniciar").onclick = () => { S.di = 0; S.dAcertos = 0; diagQuestao(); ir("diag"); };
 
@@ -170,27 +201,77 @@ function diagQuestao(){
   $("dBtn").disabled = true; $("dBtn").textContent = S.di === D.diagnostico.length-1 ? "Finalizar e ver o mapa" : "Próxima";
 }
 $("dBtn").onclick = () => {
-  const q = D.diagnostico[S.di], esc = document.querySelector("input[name=alt]:checked").value;
-  if (esc === q.gabarito) S.nota[q.conceito] = clamp(S.nota[q.conceito] + R.diagnostico_acerto);
-  if (++S.di < D.diagnostico.length) diagQuestao(); else { desenhaGrafo(); ir("grafo"); }
+  const q = D.diagnostico[S.di], esc_ = document.querySelector("input[name=alt]:checked").value;
+  if (esc_ === q.gabarito){ S.dAcertos++; S.nota[q.conceito] = clamp(S.nota[q.conceito] + R.diagnostico_acerto); }
+  if (++S.di < D.diagnostico.length) diagQuestao(); else { S.inicio = {...S.nota}; desenhaGrafo(); ir("grafo"); }
 };
 
-/* ===== Grafo ===== */
+/* ===== Escolha guiada: reforçar, seguir ou desafiar ===== */
 function proximo(){
   const un = D.conceitos.filter(c => S.nota[c.id] < R.limiar_dominado).sort((a,b) => a.nivel-b.nivel || a.id-b.id);
   return un.find(c => c.prerequisitos.every(p => S.nota[p] >= R.prerequisito_reforco_abaixo_de)) || un[0] || null;
 }
+function opcoesProximo(ex){
+  const rec = proximo(), out = [], vistos = new Set();
+  const livre = c => c.prerequisitos.every(p => S.nota[p] >= R.prerequisito_reforco_abaixo_de);
+  const add_ = (c, tag, why) => { if (c && c.id !== ex && !vistos.has(c.id)){ vistos.add(c.id); out.push({c, tag, why}); } };
+  add_(rec, "Seguir a trilha · recomendado", "O próximo conceito do mapa, respeitando os pré-requisitos.");
+  const ref = D.conceitos.filter(c => c.id !== ex && !vistos.has(c.id) && S.nota[c.id] > 0 && S.nota[c.id] < R.limiar_dominado).sort((a,b) => S.nota[a.id]-S.nota[b.id])[0];
+  if (ref) add_(ref, "Reforçar a base", `Sua nota aqui é ${S.nota[ref.id]}. Um empurrão firma o que você já começou.`);
+  const des = D.conceitos.filter(c => S.nota[c.id] < R.limiar_dominado && livre(c) && c.id !== ex).sort((a,b) => b.nivel-a.nivel || b.id-a.id)[0];
+  if (des) add_(des, "Topar um desafio", "Um conceito mais avançado que já está liberado para você.");
+  return out.slice(0,3);
+}
+function renderOpcoes(el, ex){
+  const ops = opcoesProximo(ex);
+  if (!ops.length){ el.innerHTML = `<div class="banner" style="background:#D1FAE5;border-color:#10B981;color:#064E3B">🎉 Você dominou os 12 conceitos! Que jornada.</div>`; return; }
+  el.innerHTML = `<div class="cards2">` + ops.map(o => `<button class="opc" data-id="${o.c.id}"><span class="tag">${o.tag}</span><b>${o.c.id}. ${SH[o.c.id]}</b><small>${o.why}</small></button>`).join("") + `</div>`;
+  el.querySelectorAll("button.opc").forEach(b => b.onclick = () => estudar(+b.dataset.id));
+}
+
+/* ===== Metas curtas (micro-metas) ===== */
+const METAS = [{tipo:"perguntas", alvo:5, rot:"Responder 5 perguntas"}, {tipo:"conceito", alvo:1, rot:"Dominar 1 conceito"}];
+const progMeta = () => S.meta ? (S.meta.tipo === "perguntas" ? S.perguntas : S.dominados.size) - S.meta.base : 0;
+function metaUI(){
+  const m = S.meta, p = m ? progMeta() : 0;
+  $("metaE").innerHTML = m ? `🎯 Meta: ${m.rot} · ${Math.min(p, m.alvo)}/${m.alvo}` : "";
+  if (m){
+    $("metaBox").innerHTML = `<b>🎯 Meta de hoje:</b> ${m.rot} · ${Math.min(p, m.alvo)}/${m.alvo}<div class="bar"><i style="width:${Math.min(100, p/m.alvo*100)}%"></i></div>`
+      + (p >= m.alvo ? `<div>✅ Meta batida! Quer definir outra?</div>` : `<div style="color:var(--tx2)">Tentar já conta, mesmo quando errar.</div>`)
+      + `<div class="row"><button class="sec" id="mTroca">${p >= m.alvo ? "Nova meta" : "Trocar meta"}</button></div>`;
+    $("mTroca").onclick = () => { S.meta = null; S.metaOk = false; metaUI(); };
+  } else {
+    $("metaBox").innerHTML = `<b>Quer uma meta para hoje?</b> Metas curtas ajudam a manter o ritmo. Você escolhe:<div class="row">`
+      + METAS.map((x,i) => `<button class="sec" data-m="${i}">${x.rot}</button>`).join("") + `<button class="sec" data-m="-1">Sem meta, vou explorando</button></div>`;
+    $("metaBox").querySelectorAll("button[data-m]").forEach(b => b.onclick = () => {
+      const i = +b.dataset.m; if (i < 0){ $("metaBox").innerHTML = `<span style="color:var(--tx2)">Tudo bem, sem pressa. Você pode definir uma meta quando quiser.</span> <button class="sec" id="mDef">Definir meta</button>`; $("mDef").onclick = () => metaUI(); return; }
+      const x = METAS[i]; S.meta = {...x, base: x.tipo === "perguntas" ? S.perguntas : S.dominados.size}; S.metaOk = false; metaUI(); });
+  }
+}
+function verificaMeta(){
+  if (S.meta && !S.metaOk && progMeta() >= S.meta.alvo){ S.metaOk = true;
+    dado(`🎯 <b>Meta batida!</b> ${S.meta.tipo === "perguntas" ? "Você respondeu " + S.meta.alvo + " perguntas, e o que conta é o esforço de tentar." : "Você dominou um conceito novo."} Orgulho de você!`, "ok"); }
+  metaUI();
+}
+
+/* ===== Mapa ===== */
+const crescimento = () => D.conceitos.reduce((t,c) => t + Math.max(0, S.nota[c.id] - (S.inicio[c.id] || 0)), 0);
 function desenhaGrafo(){
   const niv = [[1],[2,3],[4,5,6,7],[8,9,10,11],[12]], W = 840, pos = {}, rec = proximo();
   niv.forEach((l,i) => l.forEach((id,j) => pos[id] = {x: W/(l.length+1)*(j+1), y: 35+i*92}));
   let s = `<svg viewBox="0 0 ${W} 440" width="100%" role="img" aria-label="Mapa de conceitos com pré-requisitos"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#94A3B8"/></marker></defs>`;
   D.conceitos.forEach(c => c.prerequisitos.forEach(p => s += `<line x1="${pos[p].x}" y1="${pos[p].y+20}" x2="${pos[c.id].x}" y2="${pos[c.id].y-21}" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#a)"/>`));
-  D.conceitos.forEach(c => { const p = pos[c.id], r = rec && rec.id === c.id, n = S.nota[c.id];
-    s += `<g class="n${r?" rec":""}" data-id="${c.id}" tabindex="0" role="button" aria-label="${SH[c.id]}, nota ${n}"><rect x="${p.x-78}" y="${p.y-20}" width="156" height="40" rx="12" style="fill:${cor(n)}" stroke="${r?"#4F46E5":"#fff"}" stroke-width="${r?3:1}"/><text x="${p.x}" y="${p.y-3}" style="fill:${corTx(n)}">${c.id}. ${SH[c.id]}</text><text x="${p.x}" y="${p.y+13}" style="font-size:11px;font-weight:500;fill:${corTx(n)};opacity:.8">nota ${n}</text></g>`; });
+  D.conceitos.forEach(c => { const p = pos[c.id], r = rec && rec.id === c.id, n = S.nota[c.id], d = n - (S.inicio[c.id] || 0);
+    s += `<g class="n${r?" rec":""}" data-id="${c.id}" tabindex="0" role="button" aria-label="${SH[c.id]}, nota ${n}"><rect x="${p.x-78}" y="${p.y-20}" width="156" height="40" rx="12" style="fill:${cor(n)}" stroke="${r?"#4F46E5":"#fff"}" stroke-width="${r?3:1}"/><text x="${p.x}" y="${p.y-3}" style="fill:${corTx(n)}">${c.id}. ${SH[c.id]}</text><text x="${p.x}" y="${p.y+13}" style="font-size:11px;font-weight:500;fill:${corTx(n)};opacity:.85">nota ${n}${d > 0 ? " · ▲ +" + d : ""}</text></g>`; });
   $("svgBox").innerHTML = s + "</svg>";
   $("svgBox").querySelectorAll("g.n").forEach(g => { g.onclick = () => painel(+g.dataset.id); g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); painel(+g.dataset.id); } }; });
-  const b = $("rec");
-  if (rec){ b.hidden = false; b.innerHTML = `Recomendação do tutor: estude <b>${rec.id}. ${SH[rec.id]}</b>.`; } else { b.hidden = false; b.textContent = "Parabéns! Você dominou os 12 conceitos."; }
+  const k = D.conceitos.filter(c => S.nota[c.id] > 0).length, cr = crescimento();
+  $("dadoMapa").innerHTML = `<span class="who">${TN}</span>` + (S.boasVindas
+    ? (k ? `Você acertou ${S.dAcertos} de ${D.diagnostico.length} no diagnóstico e já chegou com <b>${k}</b> conceito${k>1?"s":""} em andamento. Isso é ponto de partida, não nota final. Olha o mapa: o que está colorido é onde você já tem base.`
+         : `O diagnóstico mostrou que vamos começar do zero, e tudo bem: o mapa está aqui exatamente para mostrar por onde ir, um passo de cada vez.`)
+    : (cr > 0 ? `Olha só quanto você já cresceu hoje: <b>+${cr} pontos</b> no mapa${S.dominados.size ? ` e ${S.dominados.size} conceito${S.dominados.size>1?"s":""} dominado${S.dominados.size>1?"s":""}` : ""}. Cada ▲ no mapa é progresso seu.` : `Bem-vindo de volta! Escolha por onde continuar.`));
+  S.boasVindas = false;
+  metaUI(); renderOpcoes($("opcoes"), null);
 }
 function painel(id){
   const c = D.conceitos.find(x => x.id === id), fracos = c.prerequisitos.filter(p => S.nota[p] < R.prerequisito_reforco_abaixo_de);
@@ -200,26 +281,129 @@ function painel(id){
   $("bEst").onclick = () => estudar(id);
 }
 
-/* ===== Tela de estudo ===== */
+/* ===== Tela de estudo: utilitários ===== */
 function barra(){ const n = S.nota[S.conc]; $("eBar").style.width = n+"%"; $("eNota").textContent = `Nota do conceito: ${n}/100`; }
 function add(cls, html){ const d = document.createElement("div"); d.className = "m "+cls; d.innerHTML = html; $("log").appendChild(d); $("log").scrollTop = 1e6; return d; }
-function estudar(id){
-  S.conc = id; $("eTitulo").textContent = id+". "+D.conceitos.find(c => c.id === id).nome; $("eBanner").innerHTML = ""; ir("estudo"); $("log").innerHTML = ""; proxQuestao();
+function dado(html, cls = "tutor"){ return add(cls, `<span class="who">${TN}</span>${html}`); }
+function trava(b){ $("bEnviar").disabled = $("bDica").disabled = $("resp").disabled = b; }
+function escolhas(ops){
+  const d = add("opts", "");
+  ops.forEach(o => { const b = document.createElement("button"); b.className = "sec"; b.textContent = o.t;
+    b.onclick = () => { d.querySelectorAll("button").forEach(x => x.disabled = true); b.classList.add("pick"); o.fn(); }; d.appendChild(b); });
 }
+function ganha(id, pts){
+  const antes = S.nota[id]; S.nota[id] = clamp(antes + pts); barra();
+  if (antes < R.limiar_dominado && S.nota[id] >= R.limiar_dominado && !S.dominados.has(id)){
+    S.dominados.add(id);
+    $("eBanner").innerHTML = `<div class="banner" style="background:#D1FAE5;border-color:#10B981;color:#064E3B;animation:fade .4s ease">🎉 <b>Conceito dominado!</b> Você saiu de ${S.inicio[id] || 0} para ${S.nota[id]} em ${SH[id]}. Escolha o próximo passo:</div><div id="eOpc"></div>`;
+    renderOpcoes($("eOpc"), id);
+  }
+  return antes;
+}
+
+/* ===== Entrada no conceito: o aluno escolhe como começar ===== */
+function estudar(id){
+  S.conc = id; S.falhas = 0; S.q = null; S.fim = true;
+  $("eTitulo").textContent = id+". "+nomeC(id); $("eBanner").innerHTML = ""; fechaApoio(); ir("estudo"); $("log").innerHTML = ""; trava(true); $("bProx").hidden = true; $("resp").value = ""; matHTML($("eMat"), {material:""}); barra(); metaUI();
+  const n = S.nota[id];
+  if (n < R.limiar_em_progresso && !S.lacunaFeita.has(id)){
+    dado(`Vamos de <b>${nomeC(id)}</b>! Como você prefere começar? Você escolhe, eu acompanho.`);
+    escolhas([
+      {t:"📖 Ver um exemplo resolvido", fn: () => mostraExemplo(id, aposExemplo)},
+      {t:"✏️ Aquecer com lacunas", fn: () => mostraLacunas(id, iniciaPerguntas)},
+      {t:"🚀 Ir direto às perguntas", fn: iniciaPerguntas}]);
+  } else {
+    dado(n >= R.limiar_dominado ? `Você já domina <b>${nomeC(id)}</b>. Vamos reforçar e quem sabe ir além!` : `Continuando <b>${nomeC(id)}</b>: você está em ${n}/100. Bora subir!`);
+    iniciaPerguntas();
+  }
+}
+function aposExemplo(){
+  const id = S.conc, ops = [];
+  if (!S.lacunaFeita.has(id)) ops.push({t:"✏️ Fazer as lacunas", fn: () => mostraLacunas(id, iniciaPerguntas)});
+  ops.push({t:"🚀 Ir às perguntas", fn: iniciaPerguntas});
+  dado("Agora que você viu o caminho, quer treinar com lacunas ou já partir para as perguntas?"); escolhas(ops);
+}
+function iniciaPerguntas(){ proxQuestao(); }
+
+/* ===== Apoio 1: exemplo resolvido (com previsão do próximo passo) ===== */
+function fechaApoio(){ $("apoio").hidden = true; $("apoio").innerHTML = ""; }
+function mostraExemplo(id, depois){
+  const e = A.conceitos[id].exemplo, el = $("apoio"); let k = 0;
+  el.hidden = false;
+  el.innerHTML = `<h4>📖 Exemplo resolvido: ${esc(e.titulo)}</h4><p>${esc(e.enunciado)}</p><p class="hint">Dica de estudo: antes de abrir cada passo, tente prever o que vem a seguir.</p><ol id="pass"></ol><div id="pIns"></div><div class="row"><button class="sec" id="pNext">Mostrar o 1º passo</button><button class="sec" id="pFecha">Fechar</button></div>`;
+  const fecha = () => { fechaApoio(); depois(); };
+  $("pFecha").onclick = fecha;
+  $("pNext").onclick = () => {
+    const li = document.createElement("li"); li.textContent = e.passos[k++]; $("pass").appendChild(li);
+    if (k < e.passos.length) $("pNext").textContent = `Mostrar o ${k+1}º passo`;
+    else { $("pIns").innerHTML = `<div class="ins">💡 ${esc(e.insight)}</div>`; $("pNext").textContent = "Entendi, continuar →"; $("pNext").onclick = fecha; $("pFecha").remove(); }
+  };
+  el.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+/* ===== Apoio 2: completar lacunas (correção sem punição) ===== */
+function mostraLacunas(id, depois){
+  const L = A.conceitos[id].lacunas, el = $("apoio"); let tent = 0;
+  const html = L.texto.replace(/\{(\d+)\}/g, (m, n) => `<select class="blank" data-i="${n-1}"><option value="">escolha…</option>${L.lacunas[n-1].opcoes.map(o => `<option>${esc(o)}</option>`).join("")}</select>`);
+  el.hidden = false;
+  el.innerHTML = `<h4>✏️ Complete as lacunas</h4><p class="cloze">${html}</p><div id="lFb"></div><div class="row"><button id="lOk" disabled>Conferir</button><button class="sec" id="lPula">Pular</button></div>`;
+  const sels = [...el.querySelectorAll("select.blank")];
+  const todos = () => sels.every(s => s.value);
+  sels.forEach(s => s.onchange = () => { $("lOk").disabled = !todos(); s.classList.remove("certo","errado"); });
+  const termina = (pts, msg) => {
+    S.lacunaFeita.add(id);
+    $("lFb").innerHTML = `<div class="ins">${msg}<br><i>${esc(L.explicacao)}</i></div>`;
+    $("lOk").textContent = "Continuar →"; $("lPula").remove(); $("lOk").disabled = false;
+    $("lOk").onclick = () => { fechaApoio(); depois(); };
+    if (pts) ganha(id, pts);
+  };
+  $("lPula").onclick = () => { fechaApoio(); depois(); };
+  $("lOk").onclick = () => {
+    tent++; let certas = 0;
+    sels.forEach(s => { const ok = s.value === L.lacunas[+s.dataset.i].resposta; s.classList.toggle("certo", ok); s.classList.toggle("errado", !ok); if (ok) certas++; });
+    if (certas === sels.length){ dado(`Lacunas completas! <b>+${R.lacuna_acerto} pontos</b>.${tent > 1 ? " E você corrigiu sozinho, isso é aprender de verdade." : ""}`, "ok"); termina(tent <= 2 ? R.lacuna_acerto : 0, "✅ Tudo certo!"); }
+    else if (tent < 2) $("lFb").innerHTML = `<div class="ins">Você acertou ${certas} de ${sels.length}. As marcadas em amarelo merecem outra olhada. Pode tentar de novo, sem pressa.</div>`;
+    else { sels.forEach(s => { s.value = L.lacunas[+s.dataset.i].resposta; s.disabled = true; s.classList.add("certo"); s.classList.remove("errado"); });
+      dado("Sem problema, essas lacunas pegam muita gente. Deixei o preenchimento certo na tela, vale ler a explicação.", "guia"); termina(0, "Aqui está o caminho:"); }
+  };
+  el.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+/* ===== Perguntas abertas ===== */
 function proxQuestao(){
   const q = D.chat.find(x => x.conceito === S.conc && !S.usadas.has(x.id));
   barra(); $("bProx").hidden = true; $("resp").value = "";
-  if (!q){ S.q = null; S.fim = true; matHTML($("eMat"), {material:""}); add("tutor","Você já respondeu todas as perguntas deste conceito. Volte ao mapa para escolher outro."); $("bEnviar").disabled = $("bDica").disabled = $("resp").disabled = true; return; }
-  S.q = q; S.tent = 0; S.dica = false; S.fim = false;
-  $("bEnviar").disabled = $("bDica").disabled = $("resp").disabled = false;
-  matHTML($("eMat"), q); add("tutor", "<b>"+q.enunciado+"</b>");
+  if (!q){ S.q = null; S.fim = true; matHTML($("eMat"), {material:""}); trava(true);
+    dado("Você já respondeu todas as perguntas deste conceito. Que tal escolher o próximo passo?"); $("eBanner").innerHTML = `<div id="eOpc"></div>`; renderOpcoes($("eOpc"), S.conc); return; }
+  S.q = q; S.tent = 0; S.dica = false; S.fim = false; trava(false);
+  matHTML($("eMat"), q); dado("<b>"+q.enunciado+"</b>");
 }
 $("bDica").onclick = () => { if (S.fim) return; S.dica = true; $("bDica").disabled = true; add("dica","💡 Dica: "+S.q.dica); };
-$("bVoltar").onclick = () => { desenhaGrafo(); ir("grafo"); };
+$("bVoltar").onclick = () => { fechaApoio(); desenhaGrafo(); ir("grafo"); };
 $("bProx").onclick = proxQuestao;
 
+/* ===== Sensor afetivo (sem câmera): usa só o texto e o histórico ===== */
+const RE_FRUST = /(desisto|desisti|odeio|cansei|que saco|imposs[ií]vel|n[aã]o aguento|saco cheio)/i;
+const RE_CONF = /(n[aã]o entendi|n[aã]o sei|n[aã]o consigo|t[oô] perdid|estou perdid|difícil demais|dificil demais|sem noção)/i;
+function sensor(res, txt){
+  if (res.estado_afetivo === "frustrado" || res.estado_afetivo === "confuso") return res.estado_afetivo;
+  if (RE_FRUST.test(txt)) return "frustrado";
+  if (RE_CONF.test(txt)) return "confuso";
+  return S.falhas >= 2 ? "frustrado" : null;
+}
+function ofereceApoio(af, encerrou){
+  const id = S.conc, ops = [{t:"📖 Ver um exemplo resolvido", fn: () => mostraExemplo(id, () => {})}];
+  if (!S.lacunaFeita.has(id)) ops.push({t:"✏️ Tentar com lacunas", fn: () => mostraLacunas(id, () => {})});
+  if (encerrou){ ops.push({t:"➡️ Próxima pergunta", fn: proxQuestao}); ops.push({t:"🗺️ Escolher outro conceito", fn: () => $("bVoltar").onclick()}); }
+  else ops.push({t:"💪 Continuar tentando", fn: () => $("resp").focus()});
+  const msg = af === "frustrado" ? "Percebi que isso está pesado agora, e tudo bem sentir isso. Não é falta de capacidade: este assunto exige prática. Quer mudar de estratégia?"
+    : af === "confuso" ? "Parece que algo ainda não encaixou. Isso é normal e é sinal de que seu cérebro está construindo a ideia. Quer um apoio extra?"
+    : "Quer rever o conceito antes da próxima pergunta?";
+  dado(msg); escolhas(ops);
+}
+
 async function avaliar(q, resposta){
-  const t = add("tutor", `<i class="dots">avaliando</i>`);   // indicador enquanto espera o servidor
+  const t = dado(`<i class="dots">pensando na sua resposta</i>`);
   try{
     const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({questao_id:q.id, resposta, usou_dica:S.dica, tentativa:S.tent})});
     if (!r.ok) throw new Error(r.status); const j = await r.json(); t.remove(); return j;
@@ -233,22 +417,32 @@ async function avaliar(q, resposta){
 }
 $("bEnviar").onclick = async () => {
   const txt = $("resp").value.trim(); if (!txt || S.fim) return;
-  add("aluno", txt.replace(/</g,"&lt;")); $("resp").value = ""; $("bEnviar").disabled = true; S.tent++;
-  const res = await avaliar(S.q, txt), id = S.conc, antes = S.nota[id];
+  add("aluno", esc(txt)); $("resp").value = ""; $("bEnviar").disabled = true; S.tent++;
+  const res = await avaliar(S.q, txt), id = S.conc;
   if (res.resultado === "correta"){
-    const pts = S.dica ? R.chat_acerto_apos_dica : R.chat_acerto_primeira; S.nota[id] = clamp(antes + pts);
-    add("ok", `✅ Correto! +${pts} pontos.` + (res.motivo ? " "+res.motivo : "")); fimPergunta(antes);
-  } else if (!S.dica){
-    S.dica = true; $("bDica").disabled = true; add("no","Ainda não. " + (res.motivo || "")); add("dica","💡 Dica: "+S.q.dica); $("bEnviar").disabled = false;
+    const pts = S.dica ? R.chat_acerto_apos_dica : R.chat_acerto_primeira; S.falhas = 0;
+    dado(`${pick(A.tutor.acertos, S.perguntas)}${res.acertou ? " " + esc(res.acertou) : (res.motivo ? " " + esc(res.motivo) : "")}<br><b>+${pts} pontos</b>${S.dica ? " (usar a dica faz parte de aprender)" : ""}`, "ok");
+    ganha(id, pts); fimPergunta();
+  } else if (S.tent < 2){
+    // 1º erro: nada de punição. O Dado reconhece o que está certo, faz uma pergunta guia e libera a dica.
+    const af = sensor(res, txt);
+    let h = pick(A.tutor.tentativa, S.perguntas);
+    if (res.acertou) h += `<br>✔️ <b>Já está certo:</b> ${esc(res.acertou)}`;
+    h += res.pergunta_guia ? `<br>🤔 ${esc(res.pergunta_guia)}` : (res.motivo ? `<br>${esc(res.motivo)}` : "");
+    dado(h, "guia");
+    if (!S.dica){ S.dica = true; $("bDica").disabled = true; add("dica","💡 Dica: "+S.q.dica); }
+    $("bEnviar").disabled = false;
+    if (af && !S.afeto.has(S.q.id)){ S.afeto.add(S.q.id); ofereceApoio(af, false); }
   } else {
-    S.nota[id] = clamp(antes + R.chat_erro_apos_dica); add("no", `Não foi desta vez (${R.chat_erro_apos_dica} pontos). Veja a solução:<br>${S.q.resposta_esperada}`); fimPergunta(antes);
+    // 2º erro: sem perda de pontos. Mostra a solução e oferece apoio para reconstruir a base.
+    S.falhas++; const af = sensor(res, txt) || null;
+    dado(`Tudo bem, essa era difícil mesmo, e errar também ensina. Veja a solução comentada:<br><b>${S.q.resposta_esperada}</b>`, "sol");
+    ganha(id, R.chat_erro_apos_dica); fimPergunta();
+    ofereceApoio(af || "neutro", true);
   }
   barra();
 };
-function fimPergunta(antes){
-  S.usadas.add(S.q.id); S.fim = true; $("bDica").disabled = true; $("bProx").hidden = false; barra();
-  if (antes < R.limiar_dominado && S.nota[S.conc] >= R.limiar_dominado){
-    const p = proximo(); $("eBanner").innerHTML = `<div class="banner">🎉 Conceito dominado! ` + (p ? `Próximo recomendado: <b>${p.id}. ${SH[p.id]}</b>. Volte ao mapa para escolher.` : "Você dominou todos os conceitos!") + `</div>`;
-  }
+function fimPergunta(){
+  S.usadas.add(S.q.id); S.fim = true; S.perguntas++; $("bDica").disabled = true; $("bProx").hidden = false; barra(); verificaMeta();
 }
 </script></body></html>

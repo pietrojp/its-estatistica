@@ -1,941 +1,942 @@
 {
-  "conceitos": [
-    {
-      "id": 1,
-      "nome": "Tipos de variável",
-      "nivel": 0,
-      "prerequisitos": [],
-      "no_diagnostico": true
-    },
-    {
-      "id": 2,
-      "nome": "Tabela de frequências",
-      "nivel": 1,
-      "prerequisitos": [
-        1
-      ],
-      "no_diagnostico": false
-    },
-    {
-      "id": 3,
-      "nome": "Medidas de posição (média, mediana, moda)",
-      "nivel": 1,
-      "prerequisitos": [
-        1
-      ],
-      "no_diagnostico": true
-    },
-    {
-      "id": 4,
-      "nome": "Gráfico de barras",
-      "nivel": 2,
-      "prerequisitos": [
-        2
-      ],
-      "no_diagnostico": false
-    },
-    {
-      "id": 5,
-      "nome": "Histograma",
-      "nivel": 2,
-      "prerequisitos": [
-        2
-      ],
-      "no_diagnostico": true
-    },
-    {
-      "id": 6,
-      "nome": "Medidas de dispersão (amplitude, desvio-padrão)",
-      "nivel": 2,
-      "prerequisitos": [
-        3
-      ],
-      "no_diagnostico": false
-    },
-    {
-      "id": 7,
-      "nome": "Boxplot (quartis)",
-      "nivel": 2,
-      "prerequisitos": [
-        3
-      ],
-      "no_diagnostico": true
-    },
-    {
-      "id": 8,
-      "nome": "Assimetria",
-      "nivel": 3,
-      "prerequisitos": [
-        3,
-        5
-      ],
-      "no_diagnostico": false
-    },
-    {
-      "id": 9,
-      "nome": "Outliers",
-      "nivel": 3,
-      "prerequisitos": [
-        6,
-        7
-      ],
-      "no_diagnostico": true
-    },
-    {
-      "id": 10,
-      "nome": "Escolha do gráfico",
-      "nivel": 3,
-      "prerequisitos": [
-        4,
-        5,
-        7
-      ],
-      "no_diagnostico": false
-    },
-    {
-      "id": 11,
-      "nome": "Gráfico de dispersão e correlação",
-      "nivel": 3,
-      "prerequisitos": [
-        1,
-        6
-      ],
-      "no_diagnostico": true
-    },
-    {
-      "id": 12,
-      "nome": "Correlação não é causalidade",
-      "nivel": 4,
-      "prerequisitos": [
-        11
-      ],
-      "no_diagnostico": false
-    }
-  ],
-  "regras_modelo_aluno": {
-    "diagnostico_acerto": 35,
-    "chat_acerto_primeira": 15,
-    "chat_acerto_apos_dica": 10,
-    "chat_erro_apos_dica": -5,
-    "limiar_em_progresso": 30,
-    "limiar_dominado": 70,
-    "prerequisito_reforco_abaixo_de": 50,
-    "nota_min": 0,
-    "nota_max": 100
+ "conceitos": [
+  {
+   "id": 1,
+   "nome": "Tipos de variável",
+   "nivel": 0,
+   "prerequisitos": [],
+   "no_diagnostico": true
   },
-  "diagnostico": [
-    {
-      "id": "D1",
-      "conceito": 1,
-      "material": "Tabela com uma coluna \"Satisfação com o atendimento\" e 6 linhas com valores: Ótimo, Bom, Ruim, Bom, Péssimo, Ótimo.",
-      "figura": null,
-      "enunciado": "A variável \"Satisfação com o atendimento\" (Péssimo, Ruim, Bom, Ótimo) é classificada como:",
-      "alternativas": {
-        "A": "Quantitativa contínua",
-        "B": "Quantitativa discreta",
-        "C": "Qualitativa nominal",
-        "D": "Qualitativa ordinal"
-      },
-      "gabarito": "D",
-      "explicacao": "A: não é numérica. B: não é contagem. C: nominal não tem ordem, mas aqui Péssimo < Ruim < Bom < Ótimo."
-    },
-    {
-      "id": "D2",
-      "conceito": 3,
-      "material": "Lista de 6 valores (tempo de espera em minutos): 8, 3, 10, 1, 5, 3.",
-      "figura": null,
-      "enunciado": "Qual é a mediana desses valores?",
-      "alternativas": {
-        "A": "3",
-        "B": "4",
-        "C": "5",
-        "D": "5,5"
-      },
-      "gabarito": "B",
-      "explicacao": "A = moda. C = média. D = \"mediana\" sem ordenar os dados (média dos dois valores do meio da lista original: 10 e 1). Ordenando: 1, 3, 3, 5, 8, 10 → (3+5)/2 = 4."
-    },
-    {
-      "id": "D3",
-      "conceito": 5,
-      "material": "Histograma de alturas de 40 pessoas. Classes [a, b): 150–160 = 6 pessoas; 160–170 = 18; 170–180 = 12; 180–190 = 4.",
-      "figura": "figuras/D3.png",
-      "enunciado": "Quantas pessoas têm altura de 170 cm ou mais?",
-      "alternativas": {
-        "A": "4",
-        "B": "12",
-        "C": "16",
-        "D": "24"
-      },
-      "gabarito": "C",
-      "explicacao": "A = só a última classe. B = só a classe 170–180. D = pessoas com menos de 170 (6+18). Correto: 12 + 4 = 16."
-    },
-    {
-      "id": "D4",
-      "conceito": 7,
-      "material": "Boxplot horizontal com: mínimo = 10, Q1 = 20, mediana = 30, Q3 = 50, máximo = 70. Sem pontos isolados.",
-      "figura": "figuras/D4.png",
-      "enunciado": "Qual porcentagem dos dados fica dentro da caixa (entre Q1 e Q3)?",
-      "alternativas": {
-        "A": "25%",
-        "B": "50%",
-        "C": "75%",
-        "D": "100%"
-      },
-      "gabarito": "B",
-      "explicacao": "A = apenas entre Q1 e a mediana (ou entre a mediana e Q3). C e D confundem a caixa com o intervalo até o bigode/máximo. Q1 a Q3 = 50% centrais."
-    },
-    {
-      "id": "D5",
-      "conceito": 9,
-      "material": "Boxplot horizontal com Q1 = 10 e Q3 = 30 destacados. Regra dos outliers: valores fora de [Q1 − 1,5×IQR ; Q3 + 1,5×IQR].",
-      "figura": "figuras/D5.png",
-      "enunciado": "Qual dos valores abaixo seria considerado outlier por essa regra?",
-      "alternativas": {
-        "A": "5",
-        "B": "45",
-        "C": "58",
-        "D": "65"
-      },
-      "gabarito": "D",
-      "explicacao": "IQR = 20; limites: 10 − 30 = −20 e 30 + 30 = 60. Só 65 passa de 60. 58 e 45 estão dentro; 5 está dentro (> −20)."
-    },
-    {
-      "id": "D6",
-      "conceito": 11,
-      "material": "Gráfico de dispersão com 8 pontos (x = 1 a 8; y = 9,0; 8,2; 7,5; 7,7; 5,9; 5,1; 4,4; 3,0), formando uma nuvem descendente próxima de uma reta.",
-      "figura": "figuras/D6.png",
-      "enunciado": "Qual é a descrição mais adequada da relação entre x e y?",
-      "alternativas": {
-        "A": "Correlação positiva forte",
-        "B": "Correlação negativa forte",
-        "C": "Correlação praticamente nula",
-        "D": "Correlação positiva fraca"
-      },
-      "gabarito": "B",
-      "explicacao": "Quando x aumenta, y diminui, e os pontos ficam próximos de uma reta (r ≈ −0,97)."
-    }
-  ],
-  "chat": [
-    {
-      "id": "Q1.1",
-      "conceito": 1,
-      "material": "Tabela de 5 alunos com as colunas: Curso (Sistemas, Direito, Sistemas, Medicina, Direito); Nº de irmãos (2, 0, 1, 3, 1); Satisfação com o curso (Baixa, Alta, Média, Alta, Baixa); Altura em cm (162,5; 175,0; 168,3; 180,2; 158,9).",
-      "figura": null,
-      "enunciado": "Classifique cada uma das 4 variáveis (Curso, Nº de irmãos, Satisfação, Altura) em: qualitativa nominal, qualitativa ordinal, quantitativa discreta ou quantitativa contínua.",
-      "resposta_esperada": "Curso = qualitativa nominal; Nº de irmãos = quantitativa discreta; Satisfação = qualitativa ordinal; Altura = quantitativa contínua.",
-      "correta_se": "As 4 classificações estão corretas (aceitar \"categórica\" no lugar de \"qualitativa\").",
-      "incorreta_se": "Qualquer uma das 4 está errada ou faltando.",
-      "dica": "Pergunte-se: a resposta é categoria ou número? Se for categoria, existe uma ordem natural? Se for número, ele é contado (inteiros) ou medido (qualquer valor)?",
-      "tipo": "Classificação"
-    },
-    {
-      "id": "Q1.2",
-      "conceito": 1,
-      "material": "Lista de participantes de uma pesquisa com a coluna \"CEP\" (ex.: 59078-900, 59010-000, 59064-100).",
-      "figura": null,
-      "enunciado": "O CEP é uma variável quantitativa? Responda sim ou não e justifique.",
-      "resposta_esperada": "Não. O CEP é qualitativo (nominal): embora seja escrito com números, ele só identifica um lugar; somar ou tirar a média de CEPs não faz sentido.",
-      "correta_se": "Diz que NÃO é quantitativa (qualitativa/categórica/nominal) E justifica com a ideia de que o número é só um código/identificador ou que operações como média não têm sentido.",
-      "incorreta_se": "Diz que é quantitativa; ou diz que não é mas sem nenhuma justificativa.",
-      "dica": "Faria sentido calcular a média dos CEPs de todos os participantes? O número mede uma quantidade ou só identifica algo?",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q1.3",
-      "conceito": 1,
-      "material": "Lista de variáveis: (a) número de gols em uma partida; (b) cor dos olhos; (c) tempo de reação em segundos (medido com decimais); (d) escolaridade (Fundamental, Médio, Superior).",
-      "figura": null,
-      "enunciado": "Quais dessas variáveis são quantitativas?",
-      "resposta_esperada": "(a) e (c). (a) é quantitativa discreta e (c) é quantitativa contínua. (b) é qualitativa nominal e (d) é qualitativa ordinal.",
-      "correta_se": "Indica exatamente (a) e (c).",
-      "incorreta_se": "Inclui (b) ou (d), ou omite (a) ou (c).",
-      "dica": "Variável quantitativa vem de contar ou medir. Cor dos olhos e escolaridade são categorias.",
-      "tipo": "Classificação"
-    },
-    {
-      "id": "Q1.4",
-      "conceito": 1,
-      "material": "Um aluno afirma: \"toda variável escrita com números é quantitativa\".",
-      "figura": null,
-      "enunciado": "Dê um exemplo de variável escrita com números que não seja quantitativa e explique por quê.",
-      "resposta_esperada": "Exemplos: CEP, número da camisa de um jogador, número de matrícula, telefone. São códigos que só identificam; somar ou tirar a média não faz sentido, então são qualitativas (nominais).",
-      "correta_se": "Dá um exemplo válido de código/identificador numérico E explica que o número só identifica/rotula (cálculos não têm sentido).",
-      "incorreta_se": "Dá exemplo de variável realmente quantitativa, ou dá um exemplo válido sem nenhuma explicação.",
-      "dica": "Pense em números que servem só como nome: número da camisa, de matrícula. Faria sentido somá-los?",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q1.5",
-      "conceito": 1,
-      "material": "Sem material.",
-      "figura": null,
-      "enunciado": "Para quais tipos de variável faz sentido calcular a média? Dê um exemplo em que não faz sentido.",
-      "resposta_esperada": "Só para variáveis quantitativas (discretas ou contínuas), como altura ou número de irmãos. Para qualitativas nominais, como curso ou cor dos olhos, não faz sentido, pois as categorias não são números.",
-      "correta_se": "Diz que é para variáveis quantitativas E dá um exemplo qualitativo nominal (curso, cor, CEP, etc.) em que não faz sentido.",
-      "incorreta_se": "Diz que serve para qualquer variável, ou não dá exemplo de variável em que não faz sentido.",
-      "dica": "Faria sentido calcular a média entre 'Sistemas', 'Direito' e 'Medicina'? O que as médias exigem dos dados?",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q2.1",
-      "conceito": 2,
-      "material": "Respostas de 20 alunos sobre o meio de transporte usado para ir à universidade: Ônibus, A pé, Ônibus, Carro, Ônibus, Bicicleta, A pé, Ônibus, Carro, Ônibus, A pé, Bicicleta, Ônibus, Carro, A pé, Ônibus, Bicicleta, Carro, Ônibus, A pé.",
-      "figura": null,
-      "enunciado": "Monte a tabela de frequências (absoluta e relativa em %) e diga qual categoria tem a maior frequência relativa.",
-      "resposta_esperada": "Ônibus: 8 (40%); A pé: 5 (25%); Carro: 4 (20%); Bicicleta: 3 (15%). Maior frequência relativa: Ônibus (40%).",
-      "correta_se": "As 4 frequências absolutas e as 4 relativas estão corretas e a categoria Ônibus é indicada.",
-      "incorreta_se": "Qualquer frequência está errada, ou a categoria indicada não é Ônibus.",
-      "dica": "Conte quantas vezes cada categoria aparece. Depois divida cada contagem pelo total de 20 respostas e multiplique por 100.",
-      "tipo": "Cálculo"
-    },
-    {
-      "id": "Q2.2",
-      "conceito": 2,
-      "material": "Tabela de frequências incompleta das notas de satisfação (1 a 5) de 40 clientes: nota 1 = 2; nota 2 = 3; nota 3 = ?; nota 4 = 12; nota 5 = 8. Total = 40.",
-      "figura": null,
-      "enunciado": "Qual é a frequência absoluta da nota 3 e a frequência relativa (em %) da nota 4?",
-      "resposta_esperada": "Nota 3: 15 clientes (40 − 2 − 3 − 12 − 8). Nota 4: 12/40 = 30%.",
-      "correta_se": "Informa 15 para a nota 3 E 30% (ou 0,30) para a nota 4.",
-      "incorreta_se": "Qualquer um dos dois valores está errado ou faltando.",
-      "dica": "A soma de todas as frequências absolutas tem de dar 40. Frequência relativa = frequência absoluta ÷ total.",
-      "tipo": "Cálculo"
-    },
-    {
-      "id": "Q2.3",
-      "conceito": 2,
-      "material": "Tabela de frequências relativas de 200 respostas sobre a marca preferida: A = 0,10; B = 0,35; C = ?; D = 0,15.",
-      "figura": null,
-      "enunciado": "Qual é a frequência relativa de C? Se foram 200 respostas, qual é a frequência absoluta de B?",
-      "resposta_esperada": "C = 1 − 0,10 − 0,35 − 0,15 = 0,40 (40%). B = 0,35 × 200 = 70 respostas.",
-      "correta_se": "C = 0,40 (ou 40%) E B = 70.",
-      "incorreta_se": "Qualquer um dos dois valores está errado ou faltando.",
-      "dica": "A soma das frequências relativas é 1 (100%). Frequência absoluta = frequência relativa × total.",
-      "tipo": "Cálculo"
-    },
-    {
-      "id": "Q2.4",
-      "conceito": 2,
-      "material": "Número de irmãos de 30 alunos: 0 irmãos = 6 alunos; 1 = 10; 2 = 8; 3 = 4; 4 = 2.",
-      "figura": null,
-      "enunciado": "Quantos alunos têm no máximo 2 irmãos? Que porcentagem do total isso representa?",
-      "resposta_esperada": "6 + 10 + 8 = 24 alunos; 24 ÷ 30 = 80%.",
-      "correta_se": "24 alunos E 80%.",
-      "incorreta_se": "Qualquer um dos dois valores está errado ou faltando.",
-      "dica": "\"No máximo 2\" inclui 0, 1 e 2 irmãos. Depois divida o resultado por 30.",
-      "tipo": "Cálculo"
-    },
-    {
-      "id": "Q2.5",
-      "conceito": 2,
-      "material": "Tabela com 50 respostas e frequências absolutas: categoria X = 12; Y = 18; Z = 15.",
-      "figura": null,
-      "enunciado": "Há algum erro nessa tabela? Explique e diga quantas respostas parecem estar faltando.",
-      "resposta_esperada": "Sim. A soma das frequências absolutas deve ser igual ao total (50), mas 12 + 18 + 15 = 45. Faltam 5 respostas (outra categoria não listada ou erro de contagem).",
-      "correta_se": "Diz que há erro E que a soma (45) não bate com 50 E que faltam 5.",
-      "incorreta_se": "Diz que não há erro, ou não identifica que faltam 5.",
-      "dica": "Some as três frequências e compare com o total de 50 respostas.",
-      "tipo": "Conceitual + cálculo"
-    },
-    {
-      "id": "Q3.1",
-      "conceito": 3,
-      "material": "Salários (em R$ mil) de 5 funcionários: 2, 2, 3, 4, 14.",
-      "figura": null,
-      "enunciado": "Calcule a média, a mediana e a moda.",
-      "resposta_esperada": "Média = 5; mediana = 3; moda = 2.",
-      "correta_se": "As 3 medidas estão corretas.",
-      "incorreta_se": "Qualquer uma das 3 está errada ou faltando.",
-      "dica": "Média: some tudo e divida por 5. Mediana: o valor do meio com os dados ordenados. Moda: o valor que mais se repete.",
-      "tipo": "Cálculo"
-    },
-    {
-      "id": "Q3.2",
-      "conceito": 3,
-      "material": "Renda de 10 alunos (em salários mínimos): 2, 2, 3, 3, 3, 4, 4, 4, 5, 40.",
-      "figura": null,
-      "enunciado": "Calcule a média e a mediana e diga qual das duas descreve melhor a renda típica da turma. Por quê?",
-      "resposta_esperada": "Média = 7; mediana = 3,5. A mediana descreve melhor, porque a média é puxada para cima pelo valor extremo (40), enquanto a mediana não é afetada por ele.",
-      "correta_se": "Média 7 E mediana 3,5 E escolhe a mediana E justifica com o valor extremo/muito alto que distorce a média.",
-      "incorreta_se": "Qualquer cálculo errado, escolhe a média, ou escolhe a mediana sem justificativa.",
-      "dica": "Compare a média com a maioria dos valores: quase todos os alunos têm renda perto de 7? Qual medida muda menos se o 40 for trocado por 4?",
-      "tipo": "Cálculo + conceitual"
-    },
-    {
-      "id": "Q3.3",
-      "conceito": 3,
-      "material": "Número de questões acertadas por 6 alunos: 4, 5, 7, 8, 8, 10.",
-      "figura": null,
-      "enunciado": "Calcule a média, a mediana e a moda.",
-      "resposta_esperada": "Média = 42 ÷ 6 = 7; mediana = (7 + 8) ÷ 2 = 7,5; moda = 8.",
-      "correta_se": "As 3 medidas estão corretas.",
-      "incorreta_se": "Qualquer uma das 3 está errada ou faltando.",
-      "dica": "Com número par de valores, a mediana é a média dos dois valores do meio (dados ordenados).",
-      "tipo": "Cálculo"
-    },
-    {
-      "id": "Q3.4",
-      "conceito": 3,
-      "material": "Cor favorita de 100 pessoas (Azul, Verde, Vermelho, Preto, etc.).",
-      "figura": null,
-      "enunciado": "Qual medida de posição pode ser usada para resumir essa variável? Por que a média não serve?",
-      "resposta_esperada": "A moda (a cor mais citada). A cor é uma variável qualitativa nominal, então não faz sentido calcular média, pois não há números.",
-      "correta_se": "Diz moda E explica que a variável é qualitativa/categórica (não numérica).",
-      "incorreta_se": "Diz média ou mediana, ou diz moda sem explicar por que a média não serve.",
-      "dica": "Que medida só precisa contar qual categoria aparece mais vezes?",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q3.5",
-      "conceito": 3,
-      "material": "A média de idade de 4 pessoas é 20 anos. Chega uma quinta pessoa, de 30 anos.",
-      "figura": null,
-      "enunciado": "Qual é a nova média de idade do grupo?",
-      "resposta_esperada": "Soma original = 4 × 20 = 80. Nova soma = 80 + 30 = 110. Nova média = 110 ÷ 5 = 22 anos.",
-      "correta_se": "Responde 22 (anos).",
-      "incorreta_se": "Qualquer outro valor (ex.: 25, que é a média entre 20 e 30).",
-      "dica": "Descubra primeiro a soma das 4 idades (média × quantidade). Some a nova idade e divida por 5.",
-      "tipo": "Cálculo"
-    },
-    {
-      "id": "Q4.1",
-      "conceito": 4,
-      "material": "Gráfico de barras (eixo vertical começando em 0) com o número de alunos por curso: Sistemas = 30; Engenharia = 20; Direito = 10.",
-      "figura": "figuras/Q4.1.png",
-      "enunciado": "Qual curso tem mais alunos? A barra de Sistemas é quantas vezes maior que a de Direito?",
-      "resposta_esperada": "Sistemas; 3 vezes (30 ÷ 10).",
-      "correta_se": "Indica Sistemas E 3 vezes (ou 30 e 10 com razão 3).",
-      "incorreta_se": "Indica outro curso ou outra razão.",
-      "dica": "Leia a altura de cada barra no eixo vertical. Para saber \"quantas vezes\", divida um valor pelo outro.",
-      "tipo": "Leitura"
-    },
-    {
-      "id": "Q4.2",
-      "conceito": 4,
-      "material": "Gráfico de barras com duas barras: Empresa A = 96 e Empresa B = 98 (% de clientes satisfeitos). O eixo vertical começa em 95 e termina em 99, então a barra de B parece várias vezes maior que a de A.",
-      "figura": "figuras/Q4.2.png",
-      "enunciado": "O que há de enganoso nesse gráfico e como corrigi-lo?",
-      "resposta_esperada": "O eixo vertical não começa em zero, o que exagera a diferença. A diferença real é pequena (cerca de 2%). Para corrigir, o eixo deve começar em 0.",
-      "correta_se": "Identifica o eixo cortado/que não começa em zero como o problema E diz que a diferença real é pequena ou propõe começar o eixo em 0.",
-      "incorreta_se": "Não identifica o eixo como problema (ex.: diz que o gráfico está certo ou critica outra coisa).",
-      "dica": "Olhe onde o eixo vertical começa. Qual é a diferença real entre 96 e 98?",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q4.3",
-      "conceito": 4,
-      "material": "Gráfico de barras das vendas de sorvete por sabor: Chocolate = 45; Morango = 30; Baunilha = 15; Limão = 10 (unidades).",
-      "figura": "figuras/Q4.3.png",
-      "enunciado": "Que porcentagem das vendas foi de morango?",
-      "resposta_esperada": "Total = 45 + 30 + 15 + 10 = 100. Morango = 30 ÷ 100 = 30%.",
-      "correta_se": "Responde 30%.",
-      "incorreta_se": "Qualquer outro valor.",
-      "dica": "Some as quatro barras para achar o total e divida o valor do morango por ele.",
-      "tipo": "Leitura + cálculo"
-    },
-    {
-      "id": "Q4.4",
-      "conceito": 4,
-      "material": "Lista de variáveis: (a) cor do carro; (b) altura em cm de 300 pessoas; (c) estado de origem; (d) tempo de reação em segundos de 300 pessoas.",
-      "figura": null,
-      "enunciado": "Para quais dessas variáveis o gráfico de barras é adequado?",
-      "resposta_esperada": "(a) e (c): são variáveis qualitativas com poucas categorias. (b) e (d) são quantitativas contínuas; o gráfico adequado seria o histograma.",
-      "correta_se": "Indica exatamente (a) e (c).",
-      "incorreta_se": "Inclui (b) ou (d), ou omite (a) ou (c).",
-      "dica": "O gráfico de barras mostra categorias. Quais dessas variáveis são categorias?",
-      "tipo": "Escolha"
-    },
-    {
-      "id": "Q4.5",
-      "conceito": 4,
-      "material": "Dois gráficos de barras com os mesmos dados (curso: A = 40 alunos e B = 60 alunos): em um as barras estão em ordem alfabética e no outro da maior para a menor.",
-      "figura": null,
-      "enunciado": "Mudar a ordem das barras muda os dados? Por que muitas vezes é melhor ordenar da maior para a menor?",
-      "resposta_esperada": "Não muda os dados. Em uma variável nominal a ordem das categorias é livre. Ordenar da maior para a menor facilita comparar e ver o ranking.",
-      "correta_se": "Diz que NÃO muda os dados E diz que ordenar facilita a comparação/leitura.",
-      "incorreta_se": "Diz que muda os dados, ou não explica a vantagem de ordenar.",
-      "dica": "As informações (40 e 60) mudaram ou só a posição das barras? O que fica mais fácil de ver quando as barras estão em ordem?",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q5.1",
-      "conceito": 5,
-      "material": "Histograma de idades de 50 pessoas. Classes [a, b): 10–20 = 5 pessoas; 20–30 = 20; 30–40 = 15; 40–50 = 10.",
-      "figura": "figuras/Q5.1.png",
-      "enunciado": "Qual é a classe mais frequente e quantas pessoas têm 30 anos ou mais?",
-      "resposta_esperada": "Classe mais frequente: 20–30 (20 pessoas). Têm 30 anos ou mais: 15 + 10 = 25 pessoas.",
-      "correta_se": "Indica a classe 20–30 E 25 pessoas.",
-      "incorreta_se": "Indica outra classe ou outro total.",
-      "dica": "A altura de cada barra é a frequência da classe. Some as barras de 30 em diante.",
-      "tipo": "Leitura"
-    },
-    {
-      "id": "Q5.2",
-      "conceito": 5,
-      "material": "Dois gráficos lado a lado: um histograma de alturas (barras coladas) e um gráfico de barras de cursos (barras separadas).",
-      "figura": "figuras/Q5.2.png",
-      "enunciado": "Qual a diferença entre um histograma e um gráfico de barras? Por que as barras do histograma ficam coladas?",
-      "resposta_esperada": "O histograma representa uma variável quantitativa agrupada em intervalos (classes) numéricos contínuos; as barras ficam coladas porque os intervalos são consecutivos, sem lacunas. O gráfico de barras representa categorias (variável qualitativa), por isso as barras são separadas e podem ser reordenadas.",
-      "correta_se": "Diz que o histograma é para variável quantitativa/numérica em intervalos/classes E explica que as barras coladas vêm de os intervalos serem contínuos/consecutivos (ou, alternativamente, contrasta com barras de categorias).",
-      "incorreta_se": "Troca os usos (histograma para categorias), ou diz só que \"são diferentes\" ou que é apenas estético.",
-      "dica": "Olhe o eixo horizontal de cada gráfico: são categorias ou números divididos em faixas?",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q5.3",
-      "conceito": 5,
-      "material": "Histograma do tempo de espera de 60 clientes. Classes [a, b): 0–5 = 6; 5–10 = 24; 10–15 = 18; 15–20 = 9; 20–25 = 3.",
-      "figura": "figuras/Q5.3.png",
-      "enunciado": "Que porcentagem dos clientes esperou menos de 10 minutos?",
-      "resposta_esperada": "Menos de 10 minutos: 6 + 24 = 30 clientes. 30 ÷ 60 = 50%.",
-      "correta_se": "Responde 50%.",
-      "incorreta_se": "Qualquer outro valor.",
-      "dica": "Some as barras das classes abaixo de 10 e divida pelo total de 60.",
-      "tipo": "Leitura + cálculo"
-    },
-    {
-      "id": "Q5.4",
-      "conceito": 5,
-      "material": "Um mesmo conjunto de dados é desenhado em dois histogramas: um com apenas 2 classes e outro com 60 classes bem estreitas.",
-      "figura": null,
-      "enunciado": "Os dados mudaram? Qual problema cada escolha de largura de classe pode causar?",
-      "resposta_esperada": "Os dados são os mesmos; só mudou o agrupamento. Poucas classes (largas) escondem a forma da distribuição; muitas classes (estreitas) deixam o gráfico irregular e com muito ruído.",
-      "correta_se": "Diz que os dados são os mesmos E cita o problema de pelo menos um dos extremos (largas escondem a forma OU estreitas deixam o gráfico irregular).",
-      "incorreta_se": "Diz que os dados mudaram, ou não cita nenhum problema.",
-      "dica": "O que acontece com os detalhes da forma se juntar tudo em 2 grupos? E se separar em 60 grupos?",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q5.5",
-      "conceito": 5,
-      "material": "Idades de 10 pessoas: 12, 15, 18, 21, 23, 25, 27, 31, 34, 38. Use classes [a, b) de amplitude 10: [10, 20), [20, 30), [30, 40).",
-      "figura": null,
-      "enunciado": "Monte a tabela de frequências por classes (quantas pessoas em cada classe).",
-      "resposta_esperada": "[10, 20): 3 pessoas (12, 15, 18); [20, 30): 4 pessoas (21, 23, 25, 27); [30, 40): 3 pessoas (31, 34, 38).",
-      "correta_se": "As 3 frequências estão corretas (3, 4 e 3).",
-      "incorreta_se": "Qualquer frequência está errada.",
-      "dica": "Para cada idade, veja a qual classe ela pertence e conte. Lembre que 20 entraria na classe [20, 30).",
-      "tipo": "Cálculo"
-    },
-    {
-      "id": "Q6.1",
-      "conceito": 6,
-      "material": "Notas de duas turmas com 5 alunos cada. Turma A: 4, 5, 6, 7, 8. Turma B: 1, 3, 6, 9, 11. As duas têm média 6.",
-      "figura": null,
-      "enunciado": "Calcule a amplitude de cada turma e diga qual tem notas mais dispersas.",
-      "resposta_esperada": "Amplitude A = 8 − 4 = 4; amplitude B = 11 − 1 = 10. A turma B é mais dispersa.",
-      "correta_se": "Amplitudes 4 e 10 E aponta a turma B.",
-      "incorreta_se": "Qualquer amplitude errada ou aponta a turma A.",
-      "dica": "Amplitude = maior valor − menor valor.",
-      "tipo": "Cálculo"
-    },
-    {
-      "id": "Q6.2",
-      "conceito": 6,
-      "material": "Dois conjuntos: X = {10, 10, 10, 10, 10} e Y = {8, 9, 10, 11, 12}. Ambos têm média 10.",
-      "figura": null,
-      "enunciado": "(a) Qual conjunto tem o maior desvio-padrão? (b) Quanto vale o desvio-padrão de X?",
-      "resposta_esperada": "(a) Y. (b) 0, porque todos os valores de X são iguais à média (nenhum se afasta dela).",
-      "correta_se": "Responde Y em (a) E 0 em (b) (justificativa é bem-vinda, mas não obrigatória).",
-      "incorreta_se": "Responde X em (a) ou um valor diferente de 0 em (b).",
-      "dica": "O desvio-padrão mede o quanto os valores se afastam da média, em geral. Algum valor de X se afasta de 10?",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q6.3",
-      "conceito": 6,
-      "material": "Notas: 2, 4, 6, 8, 10 (média = 6).",
-      "figura": null,
-      "enunciado": "Calcule o desvio de cada nota em relação à média. Quanto dá a soma dos desvios e por quê?",
-      "resposta_esperada": "Desvios: −4, −2, 0, 2, 4. A soma é 0, porque os desvios negativos e positivos se cancelam. Por isso, na variância, os desvios são elevados ao quadrado.",
-      "correta_se": "Desvios −4, −2, 0, 2 e 4 E soma 0 E explica que positivos e negativos se anulam.",
-      "incorreta_se": "Qualquer desvio errado, soma diferente de 0, ou sem explicar o cancelamento.",
-      "dica": "Desvio = valor − média. Compare a soma dos desvios que ficaram abaixo da média com a dos que ficaram acima.",
-      "tipo": "Cálculo + conceitual"
-    },
-    {
-      "id": "Q6.4",
-      "conceito": 6,
-      "material": "Duas máquinas enchem garrafas de 500 mL. Máquina 1: desvio-padrão = 2 mL. Máquina 2: desvio-padrão = 10 mL. Ambas têm média 500 mL.",
-      "figura": null,
-      "enunciado": "Qual máquina é mais regular? Por quê?",
-      "resposta_esperada": "A máquina 1: tem menor desvio-padrão, ou seja, as garrafas ficam mais próximas de 500 mL, com menos variação.",
-      "correta_se": "Diz máquina 1 E explica que menor desvio-padrão = valores mais próximos da média/menos variação.",
-      "incorreta_se": "Diz máquina 2, ou escolhe a 1 sem explicar.",
-      "dica": "Desvio-padrão maior significa valores mais espalhados ou mais próximos da média?",
-      "tipo": "Interpretação"
-    },
-    {
-      "id": "Q6.5",
-      "conceito": 6,
-      "material": "Conjunto: 3, 5, 9 (amplitude = 6).",
-      "figura": null,
-      "enunciado": "O que acontece com a amplitude se multiplicarmos todos os valores por 2? E se somarmos 5 a todos os valores?",
-      "resposta_esperada": "Multiplicando por 2 (6, 10, 18): a amplitude passa a ser 12, dobra. Somando 5 (8, 10, 14): a amplitude continua 6, não muda.",
-      "correta_se": "Diz que dobra (12) E que não muda (6).",
-      "incorreta_se": "Qualquer um dos dois está errado.",
-      "dica": "Faça as contas com os novos valores: maior − menor.",
-      "tipo": "Cálculo + conceitual"
-    },
-    {
-      "id": "Q7.1",
-      "conceito": 7,
-      "material": "Boxplot horizontal com: mínimo = 5, Q1 = 15, mediana = 22, Q3 = 40, máximo = 60. Sem pontos isolados.",
-      "figura": "figuras/Q7.1.png",
-      "enunciado": "Leia o boxplot: qual é a mediana e qual é a amplitude interquartil (IQR)?",
-      "resposta_esperada": "Mediana = 22; IQR = Q3 − Q1 = 40 − 15 = 25.",
-      "correta_se": "Mediana 22 E IQR 25.",
-      "incorreta_se": "Qualquer um dos valores está errado ou faltando (ex.: IQR = 55 é a amplitude total).",
-      "dica": "A linha dentro da caixa é a mediana. O IQR é a largura da caixa: Q3 − Q1.",
-      "tipo": "Leitura"
-    },
-    {
-      "id": "Q7.2",
-      "conceito": 7,
-      "material": "Dados: 12, 4, 16, 8, 2, 14, 6, 10. Use este método: Q1 = mediana da metade inferior dos dados ordenados; Q3 = mediana da metade superior.",
-      "figura": null,
-      "enunciado": "Determine Q1, a mediana e Q3.",
-      "resposta_esperada": "Dados ordenados: 2, 4, 6, 8, 10, 12, 14, 16. Mediana = (8 + 10)/2 = 9; Q1 = (4 + 6)/2 = 5; Q3 = (12 + 14)/2 = 13.",
-      "correta_se": "Q1 = 5, mediana = 9 e Q3 = 13.",
-      "incorreta_se": "Qualquer um dos três valores está errado ou faltando.",
-      "dica": "Primeiro ordene os dados. A mediana divide em duas metades de 4 valores; Q1 e Q3 são as medianas dessas metades.",
-      "tipo": "Cálculo"
-    },
-    {
-      "id": "Q7.3",
-      "conceito": 7,
-      "material": "Boxplots lado a lado. Turma A: mín = 4, Q1 = 5, mediana = 6, Q3 = 7, máx = 9. Turma B: mín = 2, Q1 = 4, mediana = 6, Q3 = 9, máx = 10.",
-      "figura": "figuras/Q7.3.png",
-      "enunciado": "Qual turma tem a mediana maior? Qual tem maior variabilidade (IQR)?",
-      "resposta_esperada": "As medianas são iguais (6). IQR da A = 7 − 5 = 2; IQR da B = 9 − 4 = 5. A turma B tem maior variabilidade.",
-      "correta_se": "Diz que as medianas são iguais E aponta a turma B como mais variável (IQR 2 e 5, ou equivalente).",
-      "incorreta_se": "Diz que uma turma tem mediana maior, ou aponta a turma A como mais variável.",
-      "dica": "A mediana é a linha dentro da caixa. O IQR é a largura da caixa (Q3 − Q1).",
-      "tipo": "Leitura"
-    },
-    {
-      "id": "Q7.4",
-      "conceito": 7,
-      "material": "Um boxplot de um conjunto de dados qualquer.",
-      "figura": null,
-      "enunciado": "Que porcentagem dos dados fica abaixo de Q1? E entre a mediana e Q3?",
-      "resposta_esperada": "25% abaixo de Q1 e 25% entre a mediana e Q3. Os quartis dividem os dados em 4 partes com 25% cada.",
-      "correta_se": "Diz 25% E 25%.",
-      "incorreta_se": "Qualquer outro valor.",
-      "dica": "Os três quartis dividem os dados ordenados em quantas partes de tamanhos iguais?",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q7.5",
-      "conceito": 7,
-      "material": "Dados: 3, 5, 6, 8, 10, 12, 13, 15, 20. Método: Q1 = mediana da metade inferior; Q3 = mediana da metade superior; com número ímpar de dados, a mediana não entra em nenhuma das metades.",
-      "figura": null,
-      "enunciado": "Determine Q1, a mediana, Q3 e o IQR.",
-      "resposta_esperada": "Mediana = 10. Metade inferior: 3, 5, 6, 8 → Q1 = 5,5. Metade superior: 12, 13, 15, 20 → Q3 = 14. IQR = 14 − 5,5 = 8,5.",
-      "correta_se": "Q1 = 5,5; mediana = 10; Q3 = 14; IQR = 8,5.",
-      "incorreta_se": "Qualquer um dos quatro valores está errado ou faltando.",
-      "dica": "A mediana é o 5º valor dos 9. Cada metade tem 4 valores; Q1 e Q3 são as medianas delas (média dos dois valores do meio).",
-      "tipo": "Cálculo"
-    },
-    {
-      "id": "Q8.1",
-      "conceito": 8,
-      "material": "Histograma com classes [a, b): 0–10 = 30; 10–20 = 25; 20–30 = 15; 30–40 = 8; 40–50 = 4; 50–60 = 2. As barras mais altas ficam à esquerda e há uma cauda comprida à direita.",
-      "figura": "figuras/Q8.1.png",
-      "enunciado": "A distribuição é simétrica, assimétrica à direita ou assimétrica à esquerda? Explique.",
-      "resposta_esperada": "Assimétrica à direita (assimetria positiva), porque a cauda mais comprida está do lado direito, em valores altos.",
-      "correta_se": "Diz assimétrica à direita (ou positiva) E menciona a cauda longa à direita (ou valores altos).",
-      "incorreta_se": "Diz simétrica ou assimétrica à esquerda (erro comum: nomear pelo lado das barras altas).",
-      "dica": "A assimetria é nomeada pelo lado da cauda mais comprida, e não pelo lado onde ficam as barras mais altas.",
-      "tipo": "Interpretação"
-    },
-    {
-      "id": "Q8.2",
-      "conceito": 8,
-      "material": "Salários de uma empresa: média = R$ 5.200 e mediana = R$ 4.000.",
-      "figura": null,
-      "enunciado": "O que o fato de a média ser maior que a mediana sugere sobre a forma da distribuição? Explique.",
-      "resposta_esperada": "Sugere assimetria à direita (positiva): valores altos puxam a média para cima mais do que a mediana.",
-      "correta_se": "Diz assimetria à direita/positiva E explica que valores altos/extremos puxam a média (mais que a mediana).",
-      "incorreta_se": "Diz simétrica ou assimétrica à esquerda, ou não explica o efeito dos valores altos na média.",
-      "dica": "Qual medida é mais sensível a valores muito altos: a média ou a mediana?",
-      "tipo": "Interpretação"
-    },
-    {
-      "id": "Q8.3",
-      "conceito": 8,
-      "material": "Histograma com classes [a, b): 0–10 = 2; 10–20 = 4; 20–30 = 8; 30–40 = 15; 40–50 = 25; 50–60 = 30. As barras mais altas ficam à direita e há uma cauda comprida à esquerda.",
-      "figura": "figuras/Q8.3.png",
-      "enunciado": "A distribuição é simétrica, assimétrica à direita ou assimétrica à esquerda? Explique.",
-      "resposta_esperada": "Assimétrica à esquerda (assimetria negativa), porque a cauda mais comprida está do lado esquerdo, em valores baixos.",
-      "correta_se": "Diz assimétrica à esquerda (ou negativa) E cita a cauda longa à esquerda/valores baixos.",
-      "incorreta_se": "Diz simétrica ou assimétrica à direita.",
-      "dica": "A assimetria é nomeada pelo lado da cauda mais comprida, e não pelo lado das barras mais altas.",
-      "tipo": "Interpretação"
-    },
-    {
-      "id": "Q8.4",
-      "conceito": 8,
-      "material": "Histograma com classes [a, b): 0–10 = 5; 10–20 = 15; 20–30 = 30; 30–40 = 15; 40–50 = 5. O lado esquerdo é um espelho do lado direito.",
-      "figura": "figuras/Q8.4.png",
-      "enunciado": "A distribuição é simétrica ou assimétrica? O que se espera da média em relação à mediana?",
-      "resposta_esperada": "Simétrica. Em uma distribuição simétrica, a média e a mediana são iguais ou muito próximas (aqui, as duas valem 25).",
-      "correta_se": "Diz simétrica E diz que média e mediana são iguais/próximas.",
-      "incorreta_se": "Diz assimétrica, ou não relaciona média e mediana.",
-      "dica": "Se o gráfico fosse dobrado ao meio, os lados coincidiriam? Onde ficaria o centro?",
-      "tipo": "Interpretação"
-    },
-    {
-      "id": "Q8.5",
-      "conceito": 8,
-      "material": "Notas de uma prova: média = 30 e mediana = 36.",
-      "figura": null,
-      "enunciado": "O que o fato de a média ser menor que a mediana sugere sobre a forma da distribuição? Explique.",
-      "resposta_esperada": "Sugere assimetria à esquerda (negativa): valores baixos puxam a média para baixo mais do que a mediana.",
-      "correta_se": "Diz assimetria à esquerda/negativa E explica que valores baixos/extremos puxam a média (mais que a mediana).",
-      "incorreta_se": "Diz simétrica ou à direita, ou não explica o efeito dos valores baixos na média.",
-      "dica": "Qual medida é mais sensível a valores muito baixos: a média ou a mediana?",
-      "tipo": "Interpretação"
-    },
-    {
-      "id": "Q9.1",
-      "conceito": 9,
-      "material": "Boxplot horizontal com Q1 = 20, mediana = 28, Q3 = 40, bigodes de 8 a 55 e um ponto isolado em 90. Regra: outlier se estiver fora de [Q1 − 1,5×IQR ; Q3 + 1,5×IQR].",
-      "figura": "figuras/Q9.1.png",
-      "enunciado": "Aplicando a regra de 1,5×IQR, o valor 90 é um outlier? Mostre o cálculo.",
-      "resposta_esperada": "Sim. IQR = 40 − 20 = 20; limite superior = 40 + 1,5 × 20 = 70. Como 90 > 70, é outlier.",
-      "correta_se": "Diz que é outlier E mostra IQR = 20 E limite superior = 70 (ou compara 90 com 70).",
-      "incorreta_se": "Diz que não é outlier, ou diz que é sem mostrar o cálculo.",
-      "dica": "Calcule IQR = Q3 − Q1. Depois calcule o limite superior: Q3 + 1,5 × IQR. Compare com 90.",
-      "tipo": "Cálculo"
-    },
-    {
-      "id": "Q9.2",
-      "conceito": 9,
-      "material": "Em uma pesquisa de salários, aparece um valor muito maior que todos os outros (um sócio da empresa).",
-      "figura": null,
-      "enunciado": "Todo outlier é um erro de digitação e deve ser removido dos dados? Justifique.",
-      "resposta_esperada": "Não. Outlier é um valor muito afastado do padrão dos demais; pode ser erro, mas também pode ser um valor real e importante. Deve-se investigar a causa antes de decidir removê-lo.",
-      "correta_se": "Diz que NÃO E explica que o outlier pode ser um valor real/legítimo (ou que é preciso investigar antes de remover).",
-      "incorreta_se": "Diz que todo outlier é erro e deve ser removido, ou diz que nunca se pode remover sem apresentar o motivo.",
-      "dica": "Um sócio ganhar muito mais que os outros é um erro de digitação ou um dado real? O que você deveria fazer antes de apagar o valor?",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q9.3",
-      "conceito": 9,
-      "material": "Dados: 10, 12, 12, 13, 14, 15, 16, 40. Método: Q1 e Q3 são as medianas das metades inferior e superior. Regra: outlier se estiver fora de [Q1 − 1,5×IQR ; Q3 + 1,5×IQR].",
-      "figura": null,
-      "enunciado": "Algum valor é outlier? Mostre Q1, Q3, IQR e os limites.",
-      "resposta_esperada": "Mediana = 13,5; Q1 = (12 + 12) ÷ 2 = 12; Q3 = (15 + 16) ÷ 2 = 15,5; IQR = 3,5. Limites: 12 − 5,25 = 6,75 e 15,5 + 5,25 = 20,75. Só o 40 está fora: é o único outlier.",
-      "correta_se": "Diz que o único outlier é 40 E mostra Q1 = 12, Q3 = 15,5 e IQR = 3,5 (ou limite superior = 20,75).",
-      "incorreta_se": "Aponta outro valor como outlier, não aponta o 40, ou não mostra o cálculo.",
-      "dica": "Ordene, ache Q1 e Q3 pelas metades, calcule IQR = Q3 − Q1 e depois os limites.",
-      "tipo": "Cálculo"
-    },
-    {
-      "id": "Q9.4",
-      "conceito": 9,
-      "material": "Dados: 4, 5, 5, 6, 80.",
-      "figura": null,
-      "enunciado": "Calcule a média e a mediana com e sem o valor 80. Qual medida é mais afetada pelo outlier?",
-      "resposta_esperada": "Com 80: média = 20; mediana = 5. Sem 80 (4, 5, 5, 6): média = 5; mediana = 5. A média é muito afetada pelo outlier; a mediana não.",
-      "correta_se": "Média 20 e 5, mediana 5 e 5 E diz que a média é a mais afetada.",
-      "incorreta_se": "Qualquer cálculo errado, ou diz que a mediana é a mais afetada.",
-      "dica": "Calcule as duas medidas nos dois casos e compare quanto cada uma mudou.",
-      "tipo": "Cálculo + conceitual"
-    },
-    {
-      "id": "Q9.5",
-      "conceito": 9,
-      "material": "Boxplot com pontos isolados além dos bigodes.",
-      "figura": null,
-      "enunciado": "O que representam os pontos isolados além dos bigodes de um boxplot? Eles são sempre erros?",
-      "resposta_esperada": "Representam valores considerados outliers pela regra de 1,5×IQR (muito afastados da caixa). Não são necessariamente erros; podem ser valores reais e devem ser investigados.",
-      "correta_se": "Diz que são outliers/valores muito afastados E que não são necessariamente erros.",
-      "incorreta_se": "Diz que são a média, o máximo ou a moda, ou que são sempre erros.",
-      "dica": "Os bigodes terminam nos valores dentro dos limites. O que está além deles?",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q10.1",
-      "conceito": 10,
-      "material": "Três situações: (a) variável Curso de 120 alunos; (b) altura de 200 alunos, com o objetivo de ver a forma da distribuição; (c) comparar lado a lado a mediana e a dispersão dos salários de 4 departamentos.",
-      "figura": null,
-      "enunciado": "Para cada situação, escolha o gráfico mais adequado entre gráfico de barras, histograma e boxplot.",
-      "resposta_esperada": "(a) Gráfico de barras (variável qualitativa); (b) histograma (variável quantitativa, forma da distribuição); (c) boxplots lado a lado (um por departamento).",
-      "correta_se": "As 3 escolhas estão corretas.",
-      "incorreta_se": "Qualquer uma das 3 escolhas está errada ou faltando.",
-      "dica": "Primeiro classifique a variável (categoria ou número). Depois veja o objetivo: ver a forma, ou comparar medianas e dispersão entre grupos?",
-      "tipo": "Escolha"
-    },
-    {
-      "id": "Q10.2",
-      "conceito": 10,
-      "material": "Um colega fez um gráfico de barras com o peso de 500 pessoas, uma barra por pessoa, com quase todos os pesos diferentes entre si.",
-      "figura": null,
-      "enunciado": "Por que o gráfico de barras é uma má escolha aqui? Qual gráfico seria melhor?",
-      "resposta_esperada": "O peso é uma variável quantitativa contínua; com 500 valores diferentes, o gráfico de barras fica ilegível e não mostra a forma da distribuição. O melhor seria agrupar os pesos em classes e usar um histograma (ou usar um boxplot).",
-      "correta_se": "Diz que o peso é quantitativo/contínuo (ou que há valores demais/diferentes) E indica histograma ou boxplot.",
-      "incorreta_se": "Defende o gráfico de barras, ou indica outro gráfico inadequado (ex.: de setores) sem apontar um histograma/boxplot.",
-      "dica": "O peso é categoria ou número? Quantas barras teria o gráfico? Qual gráfico agrupa números em faixas?",
-      "tipo": "Escolha"
-    },
-    {
-      "id": "Q10.3",
-      "conceito": 10,
-      "material": "Três situações: (a) ver a forma da distribuição da renda de 1.000 famílias; (b) mostrar a proporção de cada forma de pagamento (Pix, cartão, dinheiro); (c) comparar a mediana e os outliers do tempo de entrega de 5 restaurantes.",
-      "figura": null,
-      "enunciado": "Para cada situação, escolha o gráfico mais adequado entre gráfico de barras, histograma e boxplot.",
-      "resposta_esperada": "(a) Histograma (variável quantitativa, forma da distribuição); (b) gráfico de barras (variável qualitativa); (c) boxplots lado a lado (mediana e outliers por grupo).",
-      "correta_se": "As 3 escolhas estão corretas.",
-      "incorreta_se": "Qualquer uma das 3 escolhas está errada ou faltando.",
-      "dica": "Classifique a variável (categoria ou número) e veja o objetivo: forma da distribuição, proporções ou comparação entre grupos.",
-      "tipo": "Escolha"
-    },
-    {
-      "id": "Q10.4",
-      "conceito": 10,
-      "material": "Você quer mostrar à diretoria, em um único gráfico, a mediana, os quartis e os outliers do tempo de resposta de um suporte.",
-      "figura": null,
-      "enunciado": "Qual gráfico usar? Por que o histograma não mostra isso diretamente?",
-      "resposta_esperada": "Boxplot. Ele mostra a mediana, os quartis e marca os outliers. O histograma mostra a forma e as frequências por classe, mas não marca quartis nem outliers diretamente.",
-      "correta_se": "Diz boxplot E explica que o boxplot mostra mediana/quartis/outliers (ou que o histograma não os destaca).",
-      "incorreta_se": "Indica outro gráfico (histograma ou barras).",
-      "dica": "Qual gráfico é construído a partir da mediana e dos quartis?",
-      "tipo": "Escolha"
-    },
-    {
-      "id": "Q10.5",
-      "conceito": 10,
-      "material": "Três variáveis: (a) tipo sanguíneo; (b) nível de escolaridade (Fundamental, Médio, Superior); (c) tempo de deslocamento até a universidade (em minutos).",
-      "figura": null,
-      "enunciado": "Classifique cada variável e escolha o gráfico adequado entre gráfico de barras, histograma e boxplot.",
-      "resposta_esperada": "(a) Qualitativa nominal → gráfico de barras; (b) qualitativa ordinal → gráfico de barras, com as categorias na ordem natural; (c) quantitativa contínua → histograma (ou boxplot).",
-      "correta_se": "As 3 classificações E os 3 gráficos estão corretos (aceita histograma ou boxplot em (c)).",
-      "incorreta_se": "Qualquer classificação ou escolha está errada ou faltando.",
-      "dica": "Primeiro classifique cada variável. Depois pergunte: são categorias ou números?",
-      "tipo": "Classificação + escolha"
-    },
-    {
-      "id": "Q11.1",
-      "conceito": 11,
-      "material": "Gráfico de dispersão: horas de estudo por semana (x = 1 a 8) e nota na prova (y = 3,5; 4,0; 5,5; 5,0; 6,5; 7,5; 7,0; 9,0). A nuvem de pontos sobe da esquerda para a direita, próxima de uma reta.",
-      "figura": "figuras/Q11.1.png",
-      "enunciado": "A correlação entre horas de estudo e nota é positiva, negativa ou nula? É forte ou fraca? Justifique.",
-      "resposta_esperada": "Positiva e forte (r ≈ 0,95): quando as horas de estudo aumentam, a nota tende a aumentar, e os pontos ficam próximos de uma reta crescente.",
-      "correta_se": "Diz positiva E forte E justifica (nuvem sobe/pontos próximos de uma reta).",
-      "incorreta_se": "Diz negativa ou nula, ou fraca, ou omite o sinal ou a força.",
-      "dica": "O sinal depende da direção da nuvem (sobe ou desce). A força depende de o quão perto da reta os pontos estão.",
-      "tipo": "Interpretação"
-    },
-    {
-      "id": "Q11.2",
-      "conceito": 11,
-      "material": "Três pares de variáveis com coeficientes de correlação: r = +0,6; r = −0,9; r = +0,1.",
-      "figura": null,
-      "enunciado": "Qual par tem a relação linear mais forte? O que significa o sinal negativo de −0,9?",
-      "resposta_esperada": "O par com r = −0,9, porque a força depende do valor absoluto de r. O sinal negativo indica que, quando uma variável aumenta, a outra tende a diminuir.",
-      "correta_se": "Escolhe r = −0,9 E explica que o sinal negativo indica relação inversa (uma sobe, a outra desce).",
-      "incorreta_se": "Escolhe +0,6 (erro comum de achar que negativo é fraco), ou explica o sinal de forma errada.",
-      "dica": "A força é dada pelo quanto r está longe de zero, para qualquer lado. O sinal só indica a direção.",
-      "tipo": "Interpretação"
-    },
-    {
-      "id": "Q11.3",
-      "conceito": 11,
-      "material": "Gráfico de dispersão com 8 pontos (x = 1 a 8; y = 5, 2, 7, 4, 6, 3, 7, 4), sem direção clara: os pontos parecem espalhados ao acaso.",
-      "figura": "figuras/Q11.3.png",
-      "enunciado": "Como você descreveria a correlação entre x e y?",
-      "resposta_esperada": "Correlação praticamente nula (r ≈ 0,13): não há tendência linear clara.",
-      "correta_se": "Diz que é nula/muito fraca/praticamente inexistente.",
-      "incorreta_se": "Diz positiva ou negativa forte/moderada.",
-      "dica": "Quando x aumenta, y tende a subir, descer, ou não segue um padrão?",
-      "tipo": "Interpretação"
-    },
-    {
-      "id": "Q11.4",
-      "conceito": 11,
-      "material": "Pares de variáveis: (a) altura e peso; (b) curso e nível de satisfação (Ótimo, Bom, Ruim); (c) horas de sono e tempo de reação.",
-      "figura": null,
-      "enunciado": "Para quais pares o gráfico de dispersão é adequado? Por quê?",
-      "resposta_esperada": "(a) e (c). O gráfico de dispersão relaciona duas variáveis quantitativas. Em (b) as duas variáveis são qualitativas.",
-      "correta_se": "Indica exatamente (a) e (c) E diz que servem para duas variáveis quantitativas.",
-      "incorreta_se": "Inclui (b), ou omite (a) ou (c).",
-      "dica": "O gráfico de dispersão coloca uma variável em cada eixo. Que tipo de variável precisa estar nos dois eixos?",
-      "tipo": "Escolha"
-    },
-    {
-      "id": "Q11.5",
-      "conceito": 11,
-      "material": "Gráfico de dispersão com 7 pontos: x = −3, −2, −1, 0, 1, 2, 3 e y = 9, 4, 1, 0, 1, 4, 9 (formato de U). O coeficiente de correlação calculado é r = 0.",
-      "figura": "figuras/Q11.5.png",
-      "enunciado": "r = 0 significa que x e y não têm nenhuma relação? Explique.",
-      "resposta_esperada": "Não. O coeficiente r mede apenas relação linear. Aqui há uma relação forte, mas em forma de U (y = x²), que r não detecta.",
-      "correta_se": "Diz que NÃO E explica que r mede só relação linear (ou que a relação existe, mas não é uma reta).",
-      "incorreta_se": "Diz que r = 0 significa ausência total de relação.",
-      "dica": "Olhe a forma dos pontos. Eles formam uma reta? Existe algum padrão?",
-      "tipo": "Interpretação"
-    },
-    {
-      "id": "Q12.1",
-      "conceito": 12,
-      "material": "Dados mensais mostram correlação positiva forte entre vendas de sorvete e número de afogamentos em praias.",
-      "figura": null,
-      "enunciado": "Isso prova que comprar sorvete causa afogamentos? Proponha uma explicação alternativa.",
-      "resposta_esperada": "Não. A correlação não prova causalidade. Provavelmente existe uma terceira variável (variável de confusão), como o calor/verão, que aumenta ao mesmo tempo as vendas de sorvete e o número de pessoas na água.",
-      "correta_se": "Diz que NÃO prova causalidade E cita uma terceira variável plausível (calor, verão, temperatura, mais gente na praia).",
-      "incorreta_se": "Diz que sorvete causa afogamentos, ou diz que não causa mas sem propor nenhuma explicação alternativa.",
-      "dica": "O que acontece nos meses de calor que poderia influenciar as duas coisas ao mesmo tempo?",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q12.2",
-      "conceito": 12,
-      "material": "Um estudo observou que alunos que usam o aplicativo X têm notas maiores (r = 0,7). A escola concluiu: \"o aplicativo melhora as notas\".",
-      "figura": null,
-      "enunciado": "Aponte pelo menos dois motivos pelos quais essa conclusão pode estar errada.",
-      "resposta_esperada": "Motivos possíveis: (1) variável de confusão (ex.: alunos mais motivados ou que estudam mais usam mais o app e também tiram notas melhores); (2) causalidade reversa (alunos com notas altas é que se interessam por usar o app); (3) coincidência ou amostra pequena/enviesada.",
-      "correta_se": "Cita pelo menos 2 dos 3 motivos: variável de confusão, causalidade reversa, coincidência/amostra enviesada (aceita descrições equivalentes).",
-      "incorreta_se": "Cita só um motivo, ou apenas concorda com a conclusão da escola.",
-      "dica": "Pense em duas coisas: (1) alguém ou algo que poderia causar os dois ao mesmo tempo; (2) se a relação poderia estar ao contrário.",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q12.3",
-      "conceito": 12,
-      "material": "Dados de cidades mostram correlação positiva entre o número de bombeiros enviados a um incêndio e o tamanho do dano causado.",
-      "figura": null,
-      "enunciado": "Isso significa que enviar bombeiros aumenta o dano? Explique.",
-      "resposta_esperada": "Não. Provavelmente a gravidade do incêndio causa as duas coisas: incêndios maiores exigem mais bombeiros e causam mais dano (causa comum / causalidade reversa).",
-      "correta_se": "Diz que NÃO E explica que o tamanho/gravidade do incêndio explica os dois.",
-      "incorreta_se": "Diz que os bombeiros causam o dano, ou diz que não mas sem explicação.",
-      "dica": "O que faz uma cidade enviar muitos bombeiros? Isso também pode aumentar o dano?",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q12.4",
-      "conceito": 12,
-      "material": "Uma reportagem diz: \"Quem toma café vive mais (r = 0,3)\".",
-      "figura": null,
-      "enunciado": "Reescreva a frase de forma correta, sem sugerir que uma coisa causa a outra.",
-      "resposta_esperada": "Exemplo: \"Há uma associação positiva fraca entre tomar café e viver mais\" (ou \"pessoas que tomam café tendem a viver um pouco mais\"). A frase não deve dizer que o café faz as pessoas viverem mais.",
-      "correta_se": "Reescreve usando associação/correlação/tendência E não usa verbos causais (causa, faz, provoca, aumenta a vida).",
-      "incorreta_se": "Mantém a frase causal ou usa verbo causal.",
-      "dica": "Troque 'faz' ou 'causa' por palavras que descrevem relação: associação, tendência, correlação.",
-      "tipo": "Conceitual"
-    },
-    {
-      "id": "Q12.5",
-      "conceito": 12,
-      "material": "Um estudo mostrou que alunos que dormem mais horas têm notas melhores (r = 0,4). Um aluno decide dormir 12 horas por dia para melhorar suas notas.",
-      "figura": null,
-      "enunciado": "O que você diria a ele? A correlação garante que dormir mais melhora as notas?",
-      "resposta_esperada": "A correlação não garante que dormir mais melhore as notas. Outros fatores (rotina, saúde, organização) podem influenciar tanto o sono quanto as notas, e a relação pode não valer para ele.",
-      "correta_se": "Diz que a correlação NÃO garante causalidade E cita pelo menos um outro fator/explicação possível.",
-      "incorreta_se": "Diz que garante, ou não cita outro fator.",
-      "dica": "Que outro hábito poderia fazer um aluno dormir bem e também ir bem nas provas?",
-      "tipo": "Conceitual"
-    }
-  ],
-  "prompt_avaliador": "Você é o avaliador de respostas de um tutor de Estatística Descritiva e EDA. Compare a RESPOSTA DO ALUNO com o gabarito e os critérios abaixo.\n\nPERGUNTA: {enunciado}\nMATERIAL: {material}\nRESPOSTA ESPERADA: {resposta_esperada}\nCORRETA SE: {correta_se}\nINCORRETA SE: {incorreta_se}\n\nRESPOSTA DO ALUNO: {resposta_aluno}\n\nRegras:\n1. Marque \"correta\" somente se TODOS os itens de CORRETA SE forem atendidos.\n2. Aceite sinônimos, escrita informal e erros de ortografia. Não seja mais exigente que os critérios.\n3. Se a resposta estiver incompleta, ambígua ou contraditória, marque \"incorreta\".\n4. No campo motivo, descreva em uma frase o que faltou ou o que estava certo, SEM revelar a resposta esperada.\n5. Responda SOMENTE com JSON, sem texto extra: {\"resultado\": \"correta\" ou \"incorreta\", \"motivo\": \"...\"}"
+  {
+   "id": 2,
+   "nome": "Tabela de frequências",
+   "nivel": 1,
+   "prerequisitos": [
+    1
+   ],
+   "no_diagnostico": false
+  },
+  {
+   "id": 3,
+   "nome": "Medidas de posição (média, mediana, moda)",
+   "nivel": 1,
+   "prerequisitos": [
+    1
+   ],
+   "no_diagnostico": true
+  },
+  {
+   "id": 4,
+   "nome": "Gráfico de barras",
+   "nivel": 2,
+   "prerequisitos": [
+    2
+   ],
+   "no_diagnostico": false
+  },
+  {
+   "id": 5,
+   "nome": "Histograma",
+   "nivel": 2,
+   "prerequisitos": [
+    2
+   ],
+   "no_diagnostico": true
+  },
+  {
+   "id": 6,
+   "nome": "Medidas de dispersão (amplitude, desvio-padrão)",
+   "nivel": 2,
+   "prerequisitos": [
+    3
+   ],
+   "no_diagnostico": false
+  },
+  {
+   "id": 7,
+   "nome": "Boxplot (quartis)",
+   "nivel": 2,
+   "prerequisitos": [
+    3
+   ],
+   "no_diagnostico": true
+  },
+  {
+   "id": 8,
+   "nome": "Assimetria",
+   "nivel": 3,
+   "prerequisitos": [
+    3,
+    5
+   ],
+   "no_diagnostico": false
+  },
+  {
+   "id": 9,
+   "nome": "Outliers",
+   "nivel": 3,
+   "prerequisitos": [
+    6,
+    7
+   ],
+   "no_diagnostico": true
+  },
+  {
+   "id": 10,
+   "nome": "Escolha do gráfico",
+   "nivel": 3,
+   "prerequisitos": [
+    4,
+    5,
+    7
+   ],
+   "no_diagnostico": false
+  },
+  {
+   "id": 11,
+   "nome": "Gráfico de dispersão e correlação",
+   "nivel": 3,
+   "prerequisitos": [
+    1,
+    6
+   ],
+   "no_diagnostico": true
+  },
+  {
+   "id": 12,
+   "nome": "Correlação não é causalidade",
+   "nivel": 4,
+   "prerequisitos": [
+    11
+   ],
+   "no_diagnostico": false
+  }
+ ],
+ "regras_modelo_aluno": {
+  "diagnostico_acerto": 35,
+  "chat_acerto_primeira": 15,
+  "chat_acerto_apos_dica": 10,
+  "chat_erro_apos_dica": 0,
+  "limiar_em_progresso": 30,
+  "limiar_dominado": 70,
+  "prerequisito_reforco_abaixo_de": 50,
+  "nota_min": 0,
+  "nota_max": 100,
+  "lacuna_acerto": 8
+ },
+ "diagnostico": [
+  {
+   "id": "D1",
+   "conceito": 1,
+   "material": "Tabela com uma coluna \"Satisfação com o atendimento\" e 6 linhas com valores: Ótimo, Bom, Ruim, Bom, Péssimo, Ótimo.",
+   "figura": null,
+   "enunciado": "A variável \"Satisfação com o atendimento\" (Péssimo, Ruim, Bom, Ótimo) é classificada como:",
+   "alternativas": {
+    "A": "Quantitativa contínua",
+    "B": "Quantitativa discreta",
+    "C": "Qualitativa nominal",
+    "D": "Qualitativa ordinal"
+   },
+   "gabarito": "D",
+   "explicacao": "A: não é numérica. B: não é contagem. C: nominal não tem ordem, mas aqui Péssimo < Ruim < Bom < Ótimo."
+  },
+  {
+   "id": "D2",
+   "conceito": 3,
+   "material": "Lista de 6 valores (tempo de espera em minutos): 8, 3, 10, 1, 5, 3.",
+   "figura": null,
+   "enunciado": "Qual é a mediana desses valores?",
+   "alternativas": {
+    "A": "3",
+    "B": "4",
+    "C": "5",
+    "D": "5,5"
+   },
+   "gabarito": "B",
+   "explicacao": "A = moda. C = média. D = \"mediana\" sem ordenar os dados (média dos dois valores do meio da lista original: 10 e 1). Ordenando: 1, 3, 3, 5, 8, 10 → (3+5)/2 = 4."
+  },
+  {
+   "id": "D3",
+   "conceito": 5,
+   "material": "Histograma de alturas de 40 pessoas. Classes [a, b): 150–160 = 6 pessoas; 160–170 = 18; 170–180 = 12; 180–190 = 4.",
+   "figura": "figuras/D3.png",
+   "enunciado": "Quantas pessoas têm altura de 170 cm ou mais?",
+   "alternativas": {
+    "A": "4",
+    "B": "12",
+    "C": "16",
+    "D": "24"
+   },
+   "gabarito": "C",
+   "explicacao": "A = só a última classe. B = só a classe 170–180. D = pessoas com menos de 170 (6+18). Correto: 12 + 4 = 16."
+  },
+  {
+   "id": "D4",
+   "conceito": 7,
+   "material": "Boxplot horizontal com: mínimo = 10, Q1 = 20, mediana = 30, Q3 = 50, máximo = 70. Sem pontos isolados.",
+   "figura": "figuras/D4.png",
+   "enunciado": "Qual porcentagem dos dados fica dentro da caixa (entre Q1 e Q3)?",
+   "alternativas": {
+    "A": "25%",
+    "B": "50%",
+    "C": "75%",
+    "D": "100%"
+   },
+   "gabarito": "B",
+   "explicacao": "A = apenas entre Q1 e a mediana (ou entre a mediana e Q3). C e D confundem a caixa com o intervalo até o bigode/máximo. Q1 a Q3 = 50% centrais."
+  },
+  {
+   "id": "D5",
+   "conceito": 9,
+   "material": "Boxplot horizontal com Q1 = 10 e Q3 = 30 destacados. Regra dos outliers: valores fora de [Q1 − 1,5×IQR ; Q3 + 1,5×IQR].",
+   "figura": "figuras/D5.png",
+   "enunciado": "Qual dos valores abaixo seria considerado outlier por essa regra?",
+   "alternativas": {
+    "A": "5",
+    "B": "45",
+    "C": "58",
+    "D": "65"
+   },
+   "gabarito": "D",
+   "explicacao": "IQR = 20; limites: 10 − 30 = −20 e 30 + 30 = 60. Só 65 passa de 60. 58 e 45 estão dentro; 5 está dentro (> −20)."
+  },
+  {
+   "id": "D6",
+   "conceito": 11,
+   "material": "Gráfico de dispersão com 8 pontos (x = 1 a 8; y = 9,0; 8,2; 7,5; 7,7; 5,9; 5,1; 4,4; 3,0), formando uma nuvem descendente próxima de uma reta.",
+   "figura": "figuras/D6.png",
+   "enunciado": "Qual é a descrição mais adequada da relação entre x e y?",
+   "alternativas": {
+    "A": "Correlação positiva forte",
+    "B": "Correlação negativa forte",
+    "C": "Correlação praticamente nula",
+    "D": "Correlação positiva fraca"
+   },
+   "gabarito": "B",
+   "explicacao": "Quando x aumenta, y diminui, e os pontos ficam próximos de uma reta (r ≈ −0,97)."
+  }
+ ],
+ "chat": [
+  {
+   "id": "Q1.1",
+   "conceito": 1,
+   "material": "Tabela de 5 alunos com as colunas: Curso (Sistemas, Direito, Sistemas, Medicina, Direito); Nº de irmãos (2, 0, 1, 3, 1); Satisfação com o curso (Baixa, Alta, Média, Alta, Baixa); Altura em cm (162,5; 175,0; 168,3; 180,2; 158,9).",
+   "figura": null,
+   "enunciado": "Classifique cada uma das 4 variáveis (Curso, Nº de irmãos, Satisfação, Altura) em: qualitativa nominal, qualitativa ordinal, quantitativa discreta ou quantitativa contínua.",
+   "resposta_esperada": "Curso = qualitativa nominal; Nº de irmãos = quantitativa discreta; Satisfação = qualitativa ordinal; Altura = quantitativa contínua.",
+   "correta_se": "As 4 classificações estão corretas (aceitar \"categórica\" no lugar de \"qualitativa\").",
+   "incorreta_se": "Qualquer uma das 4 está errada ou faltando.",
+   "dica": "Pergunte-se: a resposta é categoria ou número? Se for categoria, existe uma ordem natural? Se for número, ele é contado (inteiros) ou medido (qualquer valor)?",
+   "tipo": "Classificação"
+  },
+  {
+   "id": "Q1.2",
+   "conceito": 1,
+   "material": "Lista de participantes de uma pesquisa com a coluna \"CEP\" (ex.: 59078-900, 59010-000, 59064-100).",
+   "figura": null,
+   "enunciado": "O CEP é uma variável quantitativa? Responda sim ou não e justifique.",
+   "resposta_esperada": "Não. O CEP é qualitativo (nominal): embora seja escrito com números, ele só identifica um lugar; somar ou tirar a média de CEPs não faz sentido.",
+   "correta_se": "Diz que NÃO é quantitativa (qualitativa/categórica/nominal) E justifica com a ideia de que o número é só um código/identificador ou que operações como média não têm sentido.",
+   "incorreta_se": "Diz que é quantitativa; ou diz que não é mas sem nenhuma justificativa.",
+   "dica": "Faria sentido calcular a média dos CEPs de todos os participantes? O número mede uma quantidade ou só identifica algo?",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q1.3",
+   "conceito": 1,
+   "material": "Lista de variáveis: (a) número de gols em uma partida; (b) cor dos olhos; (c) tempo de reação em segundos (medido com decimais); (d) escolaridade (Fundamental, Médio, Superior).",
+   "figura": null,
+   "enunciado": "Quais dessas variáveis são quantitativas?",
+   "resposta_esperada": "(a) e (c). (a) é quantitativa discreta e (c) é quantitativa contínua. (b) é qualitativa nominal e (d) é qualitativa ordinal.",
+   "correta_se": "Indica exatamente (a) e (c).",
+   "incorreta_se": "Inclui (b) ou (d), ou omite (a) ou (c).",
+   "dica": "Variável quantitativa vem de contar ou medir. Cor dos olhos e escolaridade são categorias.",
+   "tipo": "Classificação"
+  },
+  {
+   "id": "Q1.4",
+   "conceito": 1,
+   "material": "Um aluno afirma: \"toda variável escrita com números é quantitativa\".",
+   "figura": null,
+   "enunciado": "Dê um exemplo de variável escrita com números que não seja quantitativa e explique por quê.",
+   "resposta_esperada": "Exemplos: CEP, número da camisa de um jogador, número de matrícula, telefone. São códigos que só identificam; somar ou tirar a média não faz sentido, então são qualitativas (nominais).",
+   "correta_se": "Dá um exemplo válido de código/identificador numérico E explica que o número só identifica/rotula (cálculos não têm sentido).",
+   "incorreta_se": "Dá exemplo de variável realmente quantitativa, ou dá um exemplo válido sem nenhuma explicação.",
+   "dica": "Pense em números que servem só como nome: número da camisa, de matrícula. Faria sentido somá-los?",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q1.5",
+   "conceito": 1,
+   "material": "Sem material.",
+   "figura": null,
+   "enunciado": "Para quais tipos de variável faz sentido calcular a média? Dê um exemplo em que não faz sentido.",
+   "resposta_esperada": "Só para variáveis quantitativas (discretas ou contínuas), como altura ou número de irmãos. Para qualitativas nominais, como curso ou cor dos olhos, não faz sentido, pois as categorias não são números.",
+   "correta_se": "Diz que é para variáveis quantitativas E dá um exemplo qualitativo nominal (curso, cor, CEP, etc.) em que não faz sentido.",
+   "incorreta_se": "Diz que serve para qualquer variável, ou não dá exemplo de variável em que não faz sentido.",
+   "dica": "Faria sentido calcular a média entre 'Sistemas', 'Direito' e 'Medicina'? O que as médias exigem dos dados?",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q2.1",
+   "conceito": 2,
+   "material": "Respostas de 20 alunos sobre o meio de transporte usado para ir à universidade: Ônibus, A pé, Ônibus, Carro, Ônibus, Bicicleta, A pé, Ônibus, Carro, Ônibus, A pé, Bicicleta, Ônibus, Carro, A pé, Ônibus, Bicicleta, Carro, Ônibus, A pé.",
+   "figura": null,
+   "enunciado": "Monte a tabela de frequências (absoluta e relativa em %) e diga qual categoria tem a maior frequência relativa.",
+   "resposta_esperada": "Ônibus: 8 (40%); A pé: 5 (25%); Carro: 4 (20%); Bicicleta: 3 (15%). Maior frequência relativa: Ônibus (40%).",
+   "correta_se": "As 4 frequências absolutas e as 4 relativas estão corretas e a categoria Ônibus é indicada.",
+   "incorreta_se": "Qualquer frequência está errada, ou a categoria indicada não é Ônibus.",
+   "dica": "Conte quantas vezes cada categoria aparece. Depois divida cada contagem pelo total de 20 respostas e multiplique por 100.",
+   "tipo": "Cálculo"
+  },
+  {
+   "id": "Q2.2",
+   "conceito": 2,
+   "material": "Tabela de frequências incompleta das notas de satisfação (1 a 5) de 40 clientes: nota 1 = 2; nota 2 = 3; nota 3 = ?; nota 4 = 12; nota 5 = 8. Total = 40.",
+   "figura": null,
+   "enunciado": "Qual é a frequência absoluta da nota 3 e a frequência relativa (em %) da nota 4?",
+   "resposta_esperada": "Nota 3: 15 clientes (40 − 2 − 3 − 12 − 8). Nota 4: 12/40 = 30%.",
+   "correta_se": "Informa 15 para a nota 3 E 30% (ou 0,30) para a nota 4.",
+   "incorreta_se": "Qualquer um dos dois valores está errado ou faltando.",
+   "dica": "A soma de todas as frequências absolutas tem de dar 40. Frequência relativa = frequência absoluta ÷ total.",
+   "tipo": "Cálculo"
+  },
+  {
+   "id": "Q2.3",
+   "conceito": 2,
+   "material": "Tabela de frequências relativas de 200 respostas sobre a marca preferida: A = 0,10; B = 0,35; C = ?; D = 0,15.",
+   "figura": null,
+   "enunciado": "Qual é a frequência relativa de C? Se foram 200 respostas, qual é a frequência absoluta de B?",
+   "resposta_esperada": "C = 1 − 0,10 − 0,35 − 0,15 = 0,40 (40%). B = 0,35 × 200 = 70 respostas.",
+   "correta_se": "C = 0,40 (ou 40%) E B = 70.",
+   "incorreta_se": "Qualquer um dos dois valores está errado ou faltando.",
+   "dica": "A soma das frequências relativas é 1 (100%). Frequência absoluta = frequência relativa × total.",
+   "tipo": "Cálculo"
+  },
+  {
+   "id": "Q2.4",
+   "conceito": 2,
+   "material": "Número de irmãos de 30 alunos: 0 irmãos = 6 alunos; 1 = 10; 2 = 8; 3 = 4; 4 = 2.",
+   "figura": null,
+   "enunciado": "Quantos alunos têm no máximo 2 irmãos? Que porcentagem do total isso representa?",
+   "resposta_esperada": "6 + 10 + 8 = 24 alunos; 24 ÷ 30 = 80%.",
+   "correta_se": "24 alunos E 80%.",
+   "incorreta_se": "Qualquer um dos dois valores está errado ou faltando.",
+   "dica": "\"No máximo 2\" inclui 0, 1 e 2 irmãos. Depois divida o resultado por 30.",
+   "tipo": "Cálculo"
+  },
+  {
+   "id": "Q2.5",
+   "conceito": 2,
+   "material": "Tabela com 50 respostas e frequências absolutas: categoria X = 12; Y = 18; Z = 15.",
+   "figura": null,
+   "enunciado": "Há algum erro nessa tabela? Explique e diga quantas respostas parecem estar faltando.",
+   "resposta_esperada": "Sim. A soma das frequências absolutas deve ser igual ao total (50), mas 12 + 18 + 15 = 45. Faltam 5 respostas (outra categoria não listada ou erro de contagem).",
+   "correta_se": "Diz que há erro E que a soma (45) não bate com 50 E que faltam 5.",
+   "incorreta_se": "Diz que não há erro, ou não identifica que faltam 5.",
+   "dica": "Some as três frequências e compare com o total de 50 respostas.",
+   "tipo": "Conceitual + cálculo"
+  },
+  {
+   "id": "Q3.1",
+   "conceito": 3,
+   "material": "Salários (em R$ mil) de 5 funcionários: 2, 2, 3, 4, 14.",
+   "figura": null,
+   "enunciado": "Calcule a média, a mediana e a moda.",
+   "resposta_esperada": "Média = 5; mediana = 3; moda = 2.",
+   "correta_se": "As 3 medidas estão corretas.",
+   "incorreta_se": "Qualquer uma das 3 está errada ou faltando.",
+   "dica": "Média: some tudo e divida por 5. Mediana: o valor do meio com os dados ordenados. Moda: o valor que mais se repete.",
+   "tipo": "Cálculo"
+  },
+  {
+   "id": "Q3.2",
+   "conceito": 3,
+   "material": "Renda de 10 alunos (em salários mínimos): 2, 2, 3, 3, 3, 4, 4, 4, 5, 40.",
+   "figura": null,
+   "enunciado": "Calcule a média e a mediana e diga qual das duas descreve melhor a renda típica da turma. Por quê?",
+   "resposta_esperada": "Média = 7; mediana = 3,5. A mediana descreve melhor, porque a média é puxada para cima pelo valor extremo (40), enquanto a mediana não é afetada por ele.",
+   "correta_se": "Média 7 E mediana 3,5 E escolhe a mediana E justifica com o valor extremo/muito alto que distorce a média.",
+   "incorreta_se": "Qualquer cálculo errado, escolhe a média, ou escolhe a mediana sem justificativa.",
+   "dica": "Compare a média com a maioria dos valores: quase todos os alunos têm renda perto de 7? Qual medida muda menos se o 40 for trocado por 4?",
+   "tipo": "Cálculo + conceitual"
+  },
+  {
+   "id": "Q3.3",
+   "conceito": 3,
+   "material": "Número de questões acertadas por 6 alunos: 4, 5, 7, 8, 8, 10.",
+   "figura": null,
+   "enunciado": "Calcule a média, a mediana e a moda.",
+   "resposta_esperada": "Média = 42 ÷ 6 = 7; mediana = (7 + 8) ÷ 2 = 7,5; moda = 8.",
+   "correta_se": "As 3 medidas estão corretas.",
+   "incorreta_se": "Qualquer uma das 3 está errada ou faltando.",
+   "dica": "Com número par de valores, a mediana é a média dos dois valores do meio (dados ordenados).",
+   "tipo": "Cálculo"
+  },
+  {
+   "id": "Q3.4",
+   "conceito": 3,
+   "material": "Cor favorita de 100 pessoas (Azul, Verde, Vermelho, Preto, etc.).",
+   "figura": null,
+   "enunciado": "Qual medida de posição pode ser usada para resumir essa variável? Por que a média não serve?",
+   "resposta_esperada": "A moda (a cor mais citada). A cor é uma variável qualitativa nominal, então não faz sentido calcular média, pois não há números.",
+   "correta_se": "Diz moda E explica que a variável é qualitativa/categórica (não numérica).",
+   "incorreta_se": "Diz média ou mediana, ou diz moda sem explicar por que a média não serve.",
+   "dica": "Que medida só precisa contar qual categoria aparece mais vezes?",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q3.5",
+   "conceito": 3,
+   "material": "A média de idade de 4 pessoas é 20 anos. Chega uma quinta pessoa, de 30 anos.",
+   "figura": null,
+   "enunciado": "Qual é a nova média de idade do grupo?",
+   "resposta_esperada": "Soma original = 4 × 20 = 80. Nova soma = 80 + 30 = 110. Nova média = 110 ÷ 5 = 22 anos.",
+   "correta_se": "Responde 22 (anos).",
+   "incorreta_se": "Qualquer outro valor (ex.: 25, que é a média entre 20 e 30).",
+   "dica": "Descubra primeiro a soma das 4 idades (média × quantidade). Some a nova idade e divida por 5.",
+   "tipo": "Cálculo"
+  },
+  {
+   "id": "Q4.1",
+   "conceito": 4,
+   "material": "Gráfico de barras (eixo vertical começando em 0) com o número de alunos por curso: Sistemas = 30; Engenharia = 20; Direito = 10.",
+   "figura": "figuras/Q4.1.png",
+   "enunciado": "Qual curso tem mais alunos? A barra de Sistemas é quantas vezes maior que a de Direito?",
+   "resposta_esperada": "Sistemas; 3 vezes (30 ÷ 10).",
+   "correta_se": "Indica Sistemas E 3 vezes (ou 30 e 10 com razão 3).",
+   "incorreta_se": "Indica outro curso ou outra razão.",
+   "dica": "Leia a altura de cada barra no eixo vertical. Para saber \"quantas vezes\", divida um valor pelo outro.",
+   "tipo": "Leitura"
+  },
+  {
+   "id": "Q4.2",
+   "conceito": 4,
+   "material": "Gráfico de barras com duas barras: Empresa A = 96 e Empresa B = 98 (% de clientes satisfeitos). O eixo vertical começa em 95 e termina em 99, então a barra de B parece várias vezes maior que a de A.",
+   "figura": "figuras/Q4.2.png",
+   "enunciado": "O que há de enganoso nesse gráfico e como corrigi-lo?",
+   "resposta_esperada": "O eixo vertical não começa em zero, o que exagera a diferença. A diferença real é pequena (cerca de 2%). Para corrigir, o eixo deve começar em 0.",
+   "correta_se": "Identifica o eixo cortado/que não começa em zero como o problema E diz que a diferença real é pequena ou propõe começar o eixo em 0.",
+   "incorreta_se": "Não identifica o eixo como problema (ex.: diz que o gráfico está certo ou critica outra coisa).",
+   "dica": "Olhe onde o eixo vertical começa. Qual é a diferença real entre 96 e 98?",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q4.3",
+   "conceito": 4,
+   "material": "Gráfico de barras das vendas de sorvete por sabor: Chocolate = 45; Morango = 30; Baunilha = 15; Limão = 10 (unidades).",
+   "figura": "figuras/Q4.3.png",
+   "enunciado": "Que porcentagem das vendas foi de morango?",
+   "resposta_esperada": "Total = 45 + 30 + 15 + 10 = 100. Morango = 30 ÷ 100 = 30%.",
+   "correta_se": "Responde 30%.",
+   "incorreta_se": "Qualquer outro valor.",
+   "dica": "Some as quatro barras para achar o total e divida o valor do morango por ele.",
+   "tipo": "Leitura + cálculo"
+  },
+  {
+   "id": "Q4.4",
+   "conceito": 4,
+   "material": "Lista de variáveis: (a) cor do carro; (b) altura em cm de 300 pessoas; (c) estado de origem; (d) tempo de reação em segundos de 300 pessoas.",
+   "figura": null,
+   "enunciado": "Para quais dessas variáveis o gráfico de barras é adequado?",
+   "resposta_esperada": "(a) e (c): são variáveis qualitativas com poucas categorias. (b) e (d) são quantitativas contínuas; o gráfico adequado seria o histograma.",
+   "correta_se": "Indica exatamente (a) e (c).",
+   "incorreta_se": "Inclui (b) ou (d), ou omite (a) ou (c).",
+   "dica": "O gráfico de barras mostra categorias. Quais dessas variáveis são categorias?",
+   "tipo": "Escolha"
+  },
+  {
+   "id": "Q4.5",
+   "conceito": 4,
+   "material": "Dois gráficos de barras com os mesmos dados (curso: A = 40 alunos e B = 60 alunos): em um as barras estão em ordem alfabética e no outro da maior para a menor.",
+   "figura": null,
+   "enunciado": "Mudar a ordem das barras muda os dados? Por que muitas vezes é melhor ordenar da maior para a menor?",
+   "resposta_esperada": "Não muda os dados. Em uma variável nominal a ordem das categorias é livre. Ordenar da maior para a menor facilita comparar e ver o ranking.",
+   "correta_se": "Diz que NÃO muda os dados E diz que ordenar facilita a comparação/leitura.",
+   "incorreta_se": "Diz que muda os dados, ou não explica a vantagem de ordenar.",
+   "dica": "As informações (40 e 60) mudaram ou só a posição das barras? O que fica mais fácil de ver quando as barras estão em ordem?",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q5.1",
+   "conceito": 5,
+   "material": "Histograma de idades de 50 pessoas. Classes [a, b): 10–20 = 5 pessoas; 20–30 = 20; 30–40 = 15; 40–50 = 10.",
+   "figura": "figuras/Q5.1.png",
+   "enunciado": "Qual é a classe mais frequente e quantas pessoas têm 30 anos ou mais?",
+   "resposta_esperada": "Classe mais frequente: 20–30 (20 pessoas). Têm 30 anos ou mais: 15 + 10 = 25 pessoas.",
+   "correta_se": "Indica a classe 20–30 E 25 pessoas.",
+   "incorreta_se": "Indica outra classe ou outro total.",
+   "dica": "A altura de cada barra é a frequência da classe. Some as barras de 30 em diante.",
+   "tipo": "Leitura"
+  },
+  {
+   "id": "Q5.2",
+   "conceito": 5,
+   "material": "Dois gráficos lado a lado: um histograma de alturas (barras coladas) e um gráfico de barras de cursos (barras separadas).",
+   "figura": "figuras/Q5.2.png",
+   "enunciado": "Qual a diferença entre um histograma e um gráfico de barras? Por que as barras do histograma ficam coladas?",
+   "resposta_esperada": "O histograma representa uma variável quantitativa agrupada em intervalos (classes) numéricos contínuos; as barras ficam coladas porque os intervalos são consecutivos, sem lacunas. O gráfico de barras representa categorias (variável qualitativa), por isso as barras são separadas e podem ser reordenadas.",
+   "correta_se": "Diz que o histograma é para variável quantitativa/numérica em intervalos/classes E explica que as barras coladas vêm de os intervalos serem contínuos/consecutivos (ou, alternativamente, contrasta com barras de categorias).",
+   "incorreta_se": "Troca os usos (histograma para categorias), ou diz só que \"são diferentes\" ou que é apenas estético.",
+   "dica": "Olhe o eixo horizontal de cada gráfico: são categorias ou números divididos em faixas?",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q5.3",
+   "conceito": 5,
+   "material": "Histograma do tempo de espera de 60 clientes. Classes [a, b): 0–5 = 6; 5–10 = 24; 10–15 = 18; 15–20 = 9; 20–25 = 3.",
+   "figura": "figuras/Q5.3.png",
+   "enunciado": "Que porcentagem dos clientes esperou menos de 10 minutos?",
+   "resposta_esperada": "Menos de 10 minutos: 6 + 24 = 30 clientes. 30 ÷ 60 = 50%.",
+   "correta_se": "Responde 50%.",
+   "incorreta_se": "Qualquer outro valor.",
+   "dica": "Some as barras das classes abaixo de 10 e divida pelo total de 60.",
+   "tipo": "Leitura + cálculo"
+  },
+  {
+   "id": "Q5.4",
+   "conceito": 5,
+   "material": "Um mesmo conjunto de dados é desenhado em dois histogramas: um com apenas 2 classes e outro com 60 classes bem estreitas.",
+   "figura": null,
+   "enunciado": "Os dados mudaram? Qual problema cada escolha de largura de classe pode causar?",
+   "resposta_esperada": "Os dados são os mesmos; só mudou o agrupamento. Poucas classes (largas) escondem a forma da distribuição; muitas classes (estreitas) deixam o gráfico irregular e com muito ruído.",
+   "correta_se": "Diz que os dados são os mesmos E cita o problema de pelo menos um dos extremos (largas escondem a forma OU estreitas deixam o gráfico irregular).",
+   "incorreta_se": "Diz que os dados mudaram, ou não cita nenhum problema.",
+   "dica": "O que acontece com os detalhes da forma se juntar tudo em 2 grupos? E se separar em 60 grupos?",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q5.5",
+   "conceito": 5,
+   "material": "Idades de 10 pessoas: 12, 15, 18, 21, 23, 25, 27, 31, 34, 38. Use classes [a, b) de amplitude 10: [10, 20), [20, 30), [30, 40).",
+   "figura": null,
+   "enunciado": "Monte a tabela de frequências por classes (quantas pessoas em cada classe).",
+   "resposta_esperada": "[10, 20): 3 pessoas (12, 15, 18); [20, 30): 4 pessoas (21, 23, 25, 27); [30, 40): 3 pessoas (31, 34, 38).",
+   "correta_se": "As 3 frequências estão corretas (3, 4 e 3).",
+   "incorreta_se": "Qualquer frequência está errada.",
+   "dica": "Para cada idade, veja a qual classe ela pertence e conte. Lembre que 20 entraria na classe [20, 30).",
+   "tipo": "Cálculo"
+  },
+  {
+   "id": "Q6.1",
+   "conceito": 6,
+   "material": "Notas de duas turmas com 5 alunos cada. Turma A: 4, 5, 6, 7, 8. Turma B: 1, 3, 6, 9, 11. As duas têm média 6.",
+   "figura": null,
+   "enunciado": "Calcule a amplitude de cada turma e diga qual tem notas mais dispersas.",
+   "resposta_esperada": "Amplitude A = 8 − 4 = 4; amplitude B = 11 − 1 = 10. A turma B é mais dispersa.",
+   "correta_se": "Amplitudes 4 e 10 E aponta a turma B.",
+   "incorreta_se": "Qualquer amplitude errada ou aponta a turma A.",
+   "dica": "Amplitude = maior valor − menor valor.",
+   "tipo": "Cálculo"
+  },
+  {
+   "id": "Q6.2",
+   "conceito": 6,
+   "material": "Dois conjuntos: X = {10, 10, 10, 10, 10} e Y = {8, 9, 10, 11, 12}. Ambos têm média 10.",
+   "figura": null,
+   "enunciado": "(a) Qual conjunto tem o maior desvio-padrão? (b) Quanto vale o desvio-padrão de X?",
+   "resposta_esperada": "(a) Y. (b) 0, porque todos os valores de X são iguais à média (nenhum se afasta dela).",
+   "correta_se": "Responde Y em (a) E 0 em (b) (justificativa é bem-vinda, mas não obrigatória).",
+   "incorreta_se": "Responde X em (a) ou um valor diferente de 0 em (b).",
+   "dica": "O desvio-padrão mede o quanto os valores se afastam da média, em geral. Algum valor de X se afasta de 10?",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q6.3",
+   "conceito": 6,
+   "material": "Notas: 2, 4, 6, 8, 10 (média = 6).",
+   "figura": null,
+   "enunciado": "Calcule o desvio de cada nota em relação à média. Quanto dá a soma dos desvios e por quê?",
+   "resposta_esperada": "Desvios: −4, −2, 0, 2, 4. A soma é 0, porque os desvios negativos e positivos se cancelam. Por isso, na variância, os desvios são elevados ao quadrado.",
+   "correta_se": "Desvios −4, −2, 0, 2 e 4 E soma 0 E explica que positivos e negativos se anulam.",
+   "incorreta_se": "Qualquer desvio errado, soma diferente de 0, ou sem explicar o cancelamento.",
+   "dica": "Desvio = valor − média. Compare a soma dos desvios que ficaram abaixo da média com a dos que ficaram acima.",
+   "tipo": "Cálculo + conceitual"
+  },
+  {
+   "id": "Q6.4",
+   "conceito": 6,
+   "material": "Duas máquinas enchem garrafas de 500 mL. Máquina 1: desvio-padrão = 2 mL. Máquina 2: desvio-padrão = 10 mL. Ambas têm média 500 mL.",
+   "figura": null,
+   "enunciado": "Qual máquina é mais regular? Por quê?",
+   "resposta_esperada": "A máquina 1: tem menor desvio-padrão, ou seja, as garrafas ficam mais próximas de 500 mL, com menos variação.",
+   "correta_se": "Diz máquina 1 E explica que menor desvio-padrão = valores mais próximos da média/menos variação.",
+   "incorreta_se": "Diz máquina 2, ou escolhe a 1 sem explicar.",
+   "dica": "Desvio-padrão maior significa valores mais espalhados ou mais próximos da média?",
+   "tipo": "Interpretação"
+  },
+  {
+   "id": "Q6.5",
+   "conceito": 6,
+   "material": "Conjunto: 3, 5, 9 (amplitude = 6).",
+   "figura": null,
+   "enunciado": "O que acontece com a amplitude se multiplicarmos todos os valores por 2? E se somarmos 5 a todos os valores?",
+   "resposta_esperada": "Multiplicando por 2 (6, 10, 18): a amplitude passa a ser 12, dobra. Somando 5 (8, 10, 14): a amplitude continua 6, não muda.",
+   "correta_se": "Diz que dobra (12) E que não muda (6).",
+   "incorreta_se": "Qualquer um dos dois está errado.",
+   "dica": "Faça as contas com os novos valores: maior − menor.",
+   "tipo": "Cálculo + conceitual"
+  },
+  {
+   "id": "Q7.1",
+   "conceito": 7,
+   "material": "Boxplot horizontal com: mínimo = 5, Q1 = 15, mediana = 22, Q3 = 40, máximo = 60. Sem pontos isolados.",
+   "figura": "figuras/Q7.1.png",
+   "enunciado": "Leia o boxplot: qual é a mediana e qual é a amplitude interquartil (IQR)?",
+   "resposta_esperada": "Mediana = 22; IQR = Q3 − Q1 = 40 − 15 = 25.",
+   "correta_se": "Mediana 22 E IQR 25.",
+   "incorreta_se": "Qualquer um dos valores está errado ou faltando (ex.: IQR = 55 é a amplitude total).",
+   "dica": "A linha dentro da caixa é a mediana. O IQR é a largura da caixa: Q3 − Q1.",
+   "tipo": "Leitura"
+  },
+  {
+   "id": "Q7.2",
+   "conceito": 7,
+   "material": "Dados: 12, 4, 16, 8, 2, 14, 6, 10. Use este método: Q1 = mediana da metade inferior dos dados ordenados; Q3 = mediana da metade superior.",
+   "figura": null,
+   "enunciado": "Determine Q1, a mediana e Q3.",
+   "resposta_esperada": "Dados ordenados: 2, 4, 6, 8, 10, 12, 14, 16. Mediana = (8 + 10)/2 = 9; Q1 = (4 + 6)/2 = 5; Q3 = (12 + 14)/2 = 13.",
+   "correta_se": "Q1 = 5, mediana = 9 e Q3 = 13.",
+   "incorreta_se": "Qualquer um dos três valores está errado ou faltando.",
+   "dica": "Primeiro ordene os dados. A mediana divide em duas metades de 4 valores; Q1 e Q3 são as medianas dessas metades.",
+   "tipo": "Cálculo"
+  },
+  {
+   "id": "Q7.3",
+   "conceito": 7,
+   "material": "Boxplots lado a lado. Turma A: mín = 4, Q1 = 5, mediana = 6, Q3 = 7, máx = 9. Turma B: mín = 2, Q1 = 4, mediana = 6, Q3 = 9, máx = 10.",
+   "figura": "figuras/Q7.3.png",
+   "enunciado": "Qual turma tem a mediana maior? Qual tem maior variabilidade (IQR)?",
+   "resposta_esperada": "As medianas são iguais (6). IQR da A = 7 − 5 = 2; IQR da B = 9 − 4 = 5. A turma B tem maior variabilidade.",
+   "correta_se": "Diz que as medianas são iguais E aponta a turma B como mais variável (IQR 2 e 5, ou equivalente).",
+   "incorreta_se": "Diz que uma turma tem mediana maior, ou aponta a turma A como mais variável.",
+   "dica": "A mediana é a linha dentro da caixa. O IQR é a largura da caixa (Q3 − Q1).",
+   "tipo": "Leitura"
+  },
+  {
+   "id": "Q7.4",
+   "conceito": 7,
+   "material": "Um boxplot de um conjunto de dados qualquer.",
+   "figura": null,
+   "enunciado": "Que porcentagem dos dados fica abaixo de Q1? E entre a mediana e Q3?",
+   "resposta_esperada": "25% abaixo de Q1 e 25% entre a mediana e Q3. Os quartis dividem os dados em 4 partes com 25% cada.",
+   "correta_se": "Diz 25% E 25%.",
+   "incorreta_se": "Qualquer outro valor.",
+   "dica": "Os três quartis dividem os dados ordenados em quantas partes de tamanhos iguais?",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q7.5",
+   "conceito": 7,
+   "material": "Dados: 3, 5, 6, 8, 10, 12, 13, 15, 20. Método: Q1 = mediana da metade inferior; Q3 = mediana da metade superior; com número ímpar de dados, a mediana não entra em nenhuma das metades.",
+   "figura": null,
+   "enunciado": "Determine Q1, a mediana, Q3 e o IQR.",
+   "resposta_esperada": "Mediana = 10. Metade inferior: 3, 5, 6, 8 → Q1 = 5,5. Metade superior: 12, 13, 15, 20 → Q3 = 14. IQR = 14 − 5,5 = 8,5.",
+   "correta_se": "Q1 = 5,5; mediana = 10; Q3 = 14; IQR = 8,5.",
+   "incorreta_se": "Qualquer um dos quatro valores está errado ou faltando.",
+   "dica": "A mediana é o 5º valor dos 9. Cada metade tem 4 valores; Q1 e Q3 são as medianas delas (média dos dois valores do meio).",
+   "tipo": "Cálculo"
+  },
+  {
+   "id": "Q8.1",
+   "conceito": 8,
+   "material": "Histograma com classes [a, b): 0–10 = 30; 10–20 = 25; 20–30 = 15; 30–40 = 8; 40–50 = 4; 50–60 = 2. As barras mais altas ficam à esquerda e há uma cauda comprida à direita.",
+   "figura": "figuras/Q8.1.png",
+   "enunciado": "A distribuição é simétrica, assimétrica à direita ou assimétrica à esquerda? Explique.",
+   "resposta_esperada": "Assimétrica à direita (assimetria positiva), porque a cauda mais comprida está do lado direito, em valores altos.",
+   "correta_se": "Diz assimétrica à direita (ou positiva) E menciona a cauda longa à direita (ou valores altos).",
+   "incorreta_se": "Diz simétrica ou assimétrica à esquerda (erro comum: nomear pelo lado das barras altas).",
+   "dica": "A assimetria é nomeada pelo lado da cauda mais comprida, e não pelo lado onde ficam as barras mais altas.",
+   "tipo": "Interpretação"
+  },
+  {
+   "id": "Q8.2",
+   "conceito": 8,
+   "material": "Salários de uma empresa: média = R$ 5.200 e mediana = R$ 4.000.",
+   "figura": null,
+   "enunciado": "O que o fato de a média ser maior que a mediana sugere sobre a forma da distribuição? Explique.",
+   "resposta_esperada": "Sugere assimetria à direita (positiva): valores altos puxam a média para cima mais do que a mediana.",
+   "correta_se": "Diz assimetria à direita/positiva E explica que valores altos/extremos puxam a média (mais que a mediana).",
+   "incorreta_se": "Diz simétrica ou assimétrica à esquerda, ou não explica o efeito dos valores altos na média.",
+   "dica": "Qual medida é mais sensível a valores muito altos: a média ou a mediana?",
+   "tipo": "Interpretação"
+  },
+  {
+   "id": "Q8.3",
+   "conceito": 8,
+   "material": "Histograma com classes [a, b): 0–10 = 2; 10–20 = 4; 20–30 = 8; 30–40 = 15; 40–50 = 25; 50–60 = 30. As barras mais altas ficam à direita e há uma cauda comprida à esquerda.",
+   "figura": "figuras/Q8.3.png",
+   "enunciado": "A distribuição é simétrica, assimétrica à direita ou assimétrica à esquerda? Explique.",
+   "resposta_esperada": "Assimétrica à esquerda (assimetria negativa), porque a cauda mais comprida está do lado esquerdo, em valores baixos.",
+   "correta_se": "Diz assimétrica à esquerda (ou negativa) E cita a cauda longa à esquerda/valores baixos.",
+   "incorreta_se": "Diz simétrica ou assimétrica à direita.",
+   "dica": "A assimetria é nomeada pelo lado da cauda mais comprida, e não pelo lado das barras mais altas.",
+   "tipo": "Interpretação"
+  },
+  {
+   "id": "Q8.4",
+   "conceito": 8,
+   "material": "Histograma com classes [a, b): 0–10 = 5; 10–20 = 15; 20–30 = 30; 30–40 = 15; 40–50 = 5. O lado esquerdo é um espelho do lado direito.",
+   "figura": "figuras/Q8.4.png",
+   "enunciado": "A distribuição é simétrica ou assimétrica? O que se espera da média em relação à mediana?",
+   "resposta_esperada": "Simétrica. Em uma distribuição simétrica, a média e a mediana são iguais ou muito próximas (aqui, as duas valem 25).",
+   "correta_se": "Diz simétrica E diz que média e mediana são iguais/próximas.",
+   "incorreta_se": "Diz assimétrica, ou não relaciona média e mediana.",
+   "dica": "Se o gráfico fosse dobrado ao meio, os lados coincidiriam? Onde ficaria o centro?",
+   "tipo": "Interpretação"
+  },
+  {
+   "id": "Q8.5",
+   "conceito": 8,
+   "material": "Notas de uma prova: média = 30 e mediana = 36.",
+   "figura": null,
+   "enunciado": "O que o fato de a média ser menor que a mediana sugere sobre a forma da distribuição? Explique.",
+   "resposta_esperada": "Sugere assimetria à esquerda (negativa): valores baixos puxam a média para baixo mais do que a mediana.",
+   "correta_se": "Diz assimetria à esquerda/negativa E explica que valores baixos/extremos puxam a média (mais que a mediana).",
+   "incorreta_se": "Diz simétrica ou à direita, ou não explica o efeito dos valores baixos na média.",
+   "dica": "Qual medida é mais sensível a valores muito baixos: a média ou a mediana?",
+   "tipo": "Interpretação"
+  },
+  {
+   "id": "Q9.1",
+   "conceito": 9,
+   "material": "Boxplot horizontal com Q1 = 20, mediana = 28, Q3 = 40, bigodes de 8 a 55 e um ponto isolado em 90. Regra: outlier se estiver fora de [Q1 − 1,5×IQR ; Q3 + 1,5×IQR].",
+   "figura": "figuras/Q9.1.png",
+   "enunciado": "Aplicando a regra de 1,5×IQR, o valor 90 é um outlier? Mostre o cálculo.",
+   "resposta_esperada": "Sim. IQR = 40 − 20 = 20; limite superior = 40 + 1,5 × 20 = 70. Como 90 > 70, é outlier.",
+   "correta_se": "Diz que é outlier E mostra IQR = 20 E limite superior = 70 (ou compara 90 com 70).",
+   "incorreta_se": "Diz que não é outlier, ou diz que é sem mostrar o cálculo.",
+   "dica": "Calcule IQR = Q3 − Q1. Depois calcule o limite superior: Q3 + 1,5 × IQR. Compare com 90.",
+   "tipo": "Cálculo"
+  },
+  {
+   "id": "Q9.2",
+   "conceito": 9,
+   "material": "Em uma pesquisa de salários, aparece um valor muito maior que todos os outros (um sócio da empresa).",
+   "figura": null,
+   "enunciado": "Todo outlier é um erro de digitação e deve ser removido dos dados? Justifique.",
+   "resposta_esperada": "Não. Outlier é um valor muito afastado do padrão dos demais; pode ser erro, mas também pode ser um valor real e importante. Deve-se investigar a causa antes de decidir removê-lo.",
+   "correta_se": "Diz que NÃO E explica que o outlier pode ser um valor real/legítimo (ou que é preciso investigar antes de remover).",
+   "incorreta_se": "Diz que todo outlier é erro e deve ser removido, ou diz que nunca se pode remover sem apresentar o motivo.",
+   "dica": "Um sócio ganhar muito mais que os outros é um erro de digitação ou um dado real? O que você deveria fazer antes de apagar o valor?",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q9.3",
+   "conceito": 9,
+   "material": "Dados: 10, 12, 12, 13, 14, 15, 16, 40. Método: Q1 e Q3 são as medianas das metades inferior e superior. Regra: outlier se estiver fora de [Q1 − 1,5×IQR ; Q3 + 1,5×IQR].",
+   "figura": null,
+   "enunciado": "Algum valor é outlier? Mostre Q1, Q3, IQR e os limites.",
+   "resposta_esperada": "Mediana = 13,5; Q1 = (12 + 12) ÷ 2 = 12; Q3 = (15 + 16) ÷ 2 = 15,5; IQR = 3,5. Limites: 12 − 5,25 = 6,75 e 15,5 + 5,25 = 20,75. Só o 40 está fora: é o único outlier.",
+   "correta_se": "Diz que o único outlier é 40 E mostra Q1 = 12, Q3 = 15,5 e IQR = 3,5 (ou limite superior = 20,75).",
+   "incorreta_se": "Aponta outro valor como outlier, não aponta o 40, ou não mostra o cálculo.",
+   "dica": "Ordene, ache Q1 e Q3 pelas metades, calcule IQR = Q3 − Q1 e depois os limites.",
+   "tipo": "Cálculo"
+  },
+  {
+   "id": "Q9.4",
+   "conceito": 9,
+   "material": "Dados: 4, 5, 5, 6, 80.",
+   "figura": null,
+   "enunciado": "Calcule a média e a mediana com e sem o valor 80. Qual medida é mais afetada pelo outlier?",
+   "resposta_esperada": "Com 80: média = 20; mediana = 5. Sem 80 (4, 5, 5, 6): média = 5; mediana = 5. A média é muito afetada pelo outlier; a mediana não.",
+   "correta_se": "Média 20 e 5, mediana 5 e 5 E diz que a média é a mais afetada.",
+   "incorreta_se": "Qualquer cálculo errado, ou diz que a mediana é a mais afetada.",
+   "dica": "Calcule as duas medidas nos dois casos e compare quanto cada uma mudou.",
+   "tipo": "Cálculo + conceitual"
+  },
+  {
+   "id": "Q9.5",
+   "conceito": 9,
+   "material": "Boxplot com pontos isolados além dos bigodes.",
+   "figura": null,
+   "enunciado": "O que representam os pontos isolados além dos bigodes de um boxplot? Eles são sempre erros?",
+   "resposta_esperada": "Representam valores considerados outliers pela regra de 1,5×IQR (muito afastados da caixa). Não são necessariamente erros; podem ser valores reais e devem ser investigados.",
+   "correta_se": "Diz que são outliers/valores muito afastados E que não são necessariamente erros.",
+   "incorreta_se": "Diz que são a média, o máximo ou a moda, ou que são sempre erros.",
+   "dica": "Os bigodes terminam nos valores dentro dos limites. O que está além deles?",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q10.1",
+   "conceito": 10,
+   "material": "Três situações: (a) variável Curso de 120 alunos; (b) altura de 200 alunos, com o objetivo de ver a forma da distribuição; (c) comparar lado a lado a mediana e a dispersão dos salários de 4 departamentos.",
+   "figura": null,
+   "enunciado": "Para cada situação, escolha o gráfico mais adequado entre gráfico de barras, histograma e boxplot.",
+   "resposta_esperada": "(a) Gráfico de barras (variável qualitativa); (b) histograma (variável quantitativa, forma da distribuição); (c) boxplots lado a lado (um por departamento).",
+   "correta_se": "As 3 escolhas estão corretas.",
+   "incorreta_se": "Qualquer uma das 3 escolhas está errada ou faltando.",
+   "dica": "Primeiro classifique a variável (categoria ou número). Depois veja o objetivo: ver a forma, ou comparar medianas e dispersão entre grupos?",
+   "tipo": "Escolha"
+  },
+  {
+   "id": "Q10.2",
+   "conceito": 10,
+   "material": "Um colega fez um gráfico de barras com o peso de 500 pessoas, uma barra por pessoa, com quase todos os pesos diferentes entre si.",
+   "figura": null,
+   "enunciado": "Por que o gráfico de barras é uma má escolha aqui? Qual gráfico seria melhor?",
+   "resposta_esperada": "O peso é uma variável quantitativa contínua; com 500 valores diferentes, o gráfico de barras fica ilegível e não mostra a forma da distribuição. O melhor seria agrupar os pesos em classes e usar um histograma (ou usar um boxplot).",
+   "correta_se": "Diz que o peso é quantitativo/contínuo (ou que há valores demais/diferentes) E indica histograma ou boxplot.",
+   "incorreta_se": "Defende o gráfico de barras, ou indica outro gráfico inadequado (ex.: de setores) sem apontar um histograma/boxplot.",
+   "dica": "O peso é categoria ou número? Quantas barras teria o gráfico? Qual gráfico agrupa números em faixas?",
+   "tipo": "Escolha"
+  },
+  {
+   "id": "Q10.3",
+   "conceito": 10,
+   "material": "Três situações: (a) ver a forma da distribuição da renda de 1.000 famílias; (b) mostrar a proporção de cada forma de pagamento (Pix, cartão, dinheiro); (c) comparar a mediana e os outliers do tempo de entrega de 5 restaurantes.",
+   "figura": null,
+   "enunciado": "Para cada situação, escolha o gráfico mais adequado entre gráfico de barras, histograma e boxplot.",
+   "resposta_esperada": "(a) Histograma (variável quantitativa, forma da distribuição); (b) gráfico de barras (variável qualitativa); (c) boxplots lado a lado (mediana e outliers por grupo).",
+   "correta_se": "As 3 escolhas estão corretas.",
+   "incorreta_se": "Qualquer uma das 3 escolhas está errada ou faltando.",
+   "dica": "Classifique a variável (categoria ou número) e veja o objetivo: forma da distribuição, proporções ou comparação entre grupos.",
+   "tipo": "Escolha"
+  },
+  {
+   "id": "Q10.4",
+   "conceito": 10,
+   "material": "Você quer mostrar à diretoria, em um único gráfico, a mediana, os quartis e os outliers do tempo de resposta de um suporte.",
+   "figura": null,
+   "enunciado": "Qual gráfico usar? Por que o histograma não mostra isso diretamente?",
+   "resposta_esperada": "Boxplot. Ele mostra a mediana, os quartis e marca os outliers. O histograma mostra a forma e as frequências por classe, mas não marca quartis nem outliers diretamente.",
+   "correta_se": "Diz boxplot E explica que o boxplot mostra mediana/quartis/outliers (ou que o histograma não os destaca).",
+   "incorreta_se": "Indica outro gráfico (histograma ou barras).",
+   "dica": "Qual gráfico é construído a partir da mediana e dos quartis?",
+   "tipo": "Escolha"
+  },
+  {
+   "id": "Q10.5",
+   "conceito": 10,
+   "material": "Três variáveis: (a) tipo sanguíneo; (b) nível de escolaridade (Fundamental, Médio, Superior); (c) tempo de deslocamento até a universidade (em minutos).",
+   "figura": null,
+   "enunciado": "Classifique cada variável e escolha o gráfico adequado entre gráfico de barras, histograma e boxplot.",
+   "resposta_esperada": "(a) Qualitativa nominal → gráfico de barras; (b) qualitativa ordinal → gráfico de barras, com as categorias na ordem natural; (c) quantitativa contínua → histograma (ou boxplot).",
+   "correta_se": "As 3 classificações E os 3 gráficos estão corretos (aceita histograma ou boxplot em (c)).",
+   "incorreta_se": "Qualquer classificação ou escolha está errada ou faltando.",
+   "dica": "Primeiro classifique cada variável. Depois pergunte: são categorias ou números?",
+   "tipo": "Classificação + escolha"
+  },
+  {
+   "id": "Q11.1",
+   "conceito": 11,
+   "material": "Gráfico de dispersão: horas de estudo por semana (x = 1 a 8) e nota na prova (y = 3,5; 4,0; 5,5; 5,0; 6,5; 7,5; 7,0; 9,0). A nuvem de pontos sobe da esquerda para a direita, próxima de uma reta.",
+   "figura": "figuras/Q11.1.png",
+   "enunciado": "A correlação entre horas de estudo e nota é positiva, negativa ou nula? É forte ou fraca? Justifique.",
+   "resposta_esperada": "Positiva e forte (r ≈ 0,95): quando as horas de estudo aumentam, a nota tende a aumentar, e os pontos ficam próximos de uma reta crescente.",
+   "correta_se": "Diz positiva E forte E justifica (nuvem sobe/pontos próximos de uma reta).",
+   "incorreta_se": "Diz negativa ou nula, ou fraca, ou omite o sinal ou a força.",
+   "dica": "O sinal depende da direção da nuvem (sobe ou desce). A força depende de o quão perto da reta os pontos estão.",
+   "tipo": "Interpretação"
+  },
+  {
+   "id": "Q11.2",
+   "conceito": 11,
+   "material": "Três pares de variáveis com coeficientes de correlação: r = +0,6; r = −0,9; r = +0,1.",
+   "figura": null,
+   "enunciado": "Qual par tem a relação linear mais forte? O que significa o sinal negativo de −0,9?",
+   "resposta_esperada": "O par com r = −0,9, porque a força depende do valor absoluto de r. O sinal negativo indica que, quando uma variável aumenta, a outra tende a diminuir.",
+   "correta_se": "Escolhe r = −0,9 E explica que o sinal negativo indica relação inversa (uma sobe, a outra desce).",
+   "incorreta_se": "Escolhe +0,6 (erro comum de achar que negativo é fraco), ou explica o sinal de forma errada.",
+   "dica": "A força é dada pelo quanto r está longe de zero, para qualquer lado. O sinal só indica a direção.",
+   "tipo": "Interpretação"
+  },
+  {
+   "id": "Q11.3",
+   "conceito": 11,
+   "material": "Gráfico de dispersão com 8 pontos (x = 1 a 8; y = 5, 2, 7, 4, 6, 3, 7, 4), sem direção clara: os pontos parecem espalhados ao acaso.",
+   "figura": "figuras/Q11.3.png",
+   "enunciado": "Como você descreveria a correlação entre x e y?",
+   "resposta_esperada": "Correlação praticamente nula (r ≈ 0,13): não há tendência linear clara.",
+   "correta_se": "Diz que é nula/muito fraca/praticamente inexistente.",
+   "incorreta_se": "Diz positiva ou negativa forte/moderada.",
+   "dica": "Quando x aumenta, y tende a subir, descer, ou não segue um padrão?",
+   "tipo": "Interpretação"
+  },
+  {
+   "id": "Q11.4",
+   "conceito": 11,
+   "material": "Pares de variáveis: (a) altura e peso; (b) curso e nível de satisfação (Ótimo, Bom, Ruim); (c) horas de sono e tempo de reação.",
+   "figura": null,
+   "enunciado": "Para quais pares o gráfico de dispersão é adequado? Por quê?",
+   "resposta_esperada": "(a) e (c). O gráfico de dispersão relaciona duas variáveis quantitativas. Em (b) as duas variáveis são qualitativas.",
+   "correta_se": "Indica exatamente (a) e (c) E diz que servem para duas variáveis quantitativas.",
+   "incorreta_se": "Inclui (b), ou omite (a) ou (c).",
+   "dica": "O gráfico de dispersão coloca uma variável em cada eixo. Que tipo de variável precisa estar nos dois eixos?",
+   "tipo": "Escolha"
+  },
+  {
+   "id": "Q11.5",
+   "conceito": 11,
+   "material": "Gráfico de dispersão com 7 pontos: x = −3, −2, −1, 0, 1, 2, 3 e y = 9, 4, 1, 0, 1, 4, 9 (formato de U). O coeficiente de correlação calculado é r = 0.",
+   "figura": "figuras/Q11.5.png",
+   "enunciado": "r = 0 significa que x e y não têm nenhuma relação? Explique.",
+   "resposta_esperada": "Não. O coeficiente r mede apenas relação linear. Aqui há uma relação forte, mas em forma de U (y = x²), que r não detecta.",
+   "correta_se": "Diz que NÃO E explica que r mede só relação linear (ou que a relação existe, mas não é uma reta).",
+   "incorreta_se": "Diz que r = 0 significa ausência total de relação.",
+   "dica": "Olhe a forma dos pontos. Eles formam uma reta? Existe algum padrão?",
+   "tipo": "Interpretação"
+  },
+  {
+   "id": "Q12.1",
+   "conceito": 12,
+   "material": "Dados mensais mostram correlação positiva forte entre vendas de sorvete e número de afogamentos em praias.",
+   "figura": null,
+   "enunciado": "Isso prova que comprar sorvete causa afogamentos? Proponha uma explicação alternativa.",
+   "resposta_esperada": "Não. A correlação não prova causalidade. Provavelmente existe uma terceira variável (variável de confusão), como o calor/verão, que aumenta ao mesmo tempo as vendas de sorvete e o número de pessoas na água.",
+   "correta_se": "Diz que NÃO prova causalidade E cita uma terceira variável plausível (calor, verão, temperatura, mais gente na praia).",
+   "incorreta_se": "Diz que sorvete causa afogamentos, ou diz que não causa mas sem propor nenhuma explicação alternativa.",
+   "dica": "O que acontece nos meses de calor que poderia influenciar as duas coisas ao mesmo tempo?",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q12.2",
+   "conceito": 12,
+   "material": "Um estudo observou que alunos que usam o aplicativo X têm notas maiores (r = 0,7). A escola concluiu: \"o aplicativo melhora as notas\".",
+   "figura": null,
+   "enunciado": "Aponte pelo menos dois motivos pelos quais essa conclusão pode estar errada.",
+   "resposta_esperada": "Motivos possíveis: (1) variável de confusão (ex.: alunos mais motivados ou que estudam mais usam mais o app e também tiram notas melhores); (2) causalidade reversa (alunos com notas altas é que se interessam por usar o app); (3) coincidência ou amostra pequena/enviesada.",
+   "correta_se": "Cita pelo menos 2 dos 3 motivos: variável de confusão, causalidade reversa, coincidência/amostra enviesada (aceita descrições equivalentes).",
+   "incorreta_se": "Cita só um motivo, ou apenas concorda com a conclusão da escola.",
+   "dica": "Pense em duas coisas: (1) alguém ou algo que poderia causar os dois ao mesmo tempo; (2) se a relação poderia estar ao contrário.",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q12.3",
+   "conceito": 12,
+   "material": "Dados de cidades mostram correlação positiva entre o número de bombeiros enviados a um incêndio e o tamanho do dano causado.",
+   "figura": null,
+   "enunciado": "Isso significa que enviar bombeiros aumenta o dano? Explique.",
+   "resposta_esperada": "Não. Provavelmente a gravidade do incêndio causa as duas coisas: incêndios maiores exigem mais bombeiros e causam mais dano (causa comum / causalidade reversa).",
+   "correta_se": "Diz que NÃO E explica que o tamanho/gravidade do incêndio explica os dois.",
+   "incorreta_se": "Diz que os bombeiros causam o dano, ou diz que não mas sem explicação.",
+   "dica": "O que faz uma cidade enviar muitos bombeiros? Isso também pode aumentar o dano?",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q12.4",
+   "conceito": 12,
+   "material": "Uma reportagem diz: \"Quem toma café vive mais (r = 0,3)\".",
+   "figura": null,
+   "enunciado": "Reescreva a frase de forma correta, sem sugerir que uma coisa causa a outra.",
+   "resposta_esperada": "Exemplo: \"Há uma associação positiva fraca entre tomar café e viver mais\" (ou \"pessoas que tomam café tendem a viver um pouco mais\"). A frase não deve dizer que o café faz as pessoas viverem mais.",
+   "correta_se": "Reescreve usando associação/correlação/tendência E não usa verbos causais (causa, faz, provoca, aumenta a vida).",
+   "incorreta_se": "Mantém a frase causal ou usa verbo causal.",
+   "dica": "Troque 'faz' ou 'causa' por palavras que descrevem relação: associação, tendência, correlação.",
+   "tipo": "Conceitual"
+  },
+  {
+   "id": "Q12.5",
+   "conceito": 12,
+   "material": "Um estudo mostrou que alunos que dormem mais horas têm notas melhores (r = 0,4). Um aluno decide dormir 12 horas por dia para melhorar suas notas.",
+   "figura": null,
+   "enunciado": "O que você diria a ele? A correlação garante que dormir mais melhora as notas?",
+   "resposta_esperada": "A correlação não garante que dormir mais melhore as notas. Outros fatores (rotina, saúde, organização) podem influenciar tanto o sono quanto as notas, e a relação pode não valer para ele.",
+   "correta_se": "Diz que a correlação NÃO garante causalidade E cita pelo menos um outro fator/explicação possível.",
+   "incorreta_se": "Diz que garante, ou não cita outro fator.",
+   "dica": "Que outro hábito poderia fazer um aluno dormir bem e também ir bem nas provas?",
+   "tipo": "Conceitual"
+  }
+ ],
+ "prompt_avaliador": "Você é o avaliador de respostas do Dado, um tutor acolhedor de Estatística Descritiva e EDA. Compare a RESPOSTA DO ALUNO com o gabarito e os critérios abaixo.\n\nPERGUNTA: {enunciado}\nMATERIAL: {material}\nRESPOSTA ESPERADA: {resposta_esperada}\nCORRETA SE: {correta_se}\nINCORRETA SE: {incorreta_se}\n\nRESPOSTA DO ALUNO: {resposta_aluno}\n\nRegras:\n1. Marque \"correta\" somente se TODOS os itens de CORRETA SE forem atendidos.\n2. Aceite sinônimos, escrita informal e erros de ortografia. Não seja mais exigente que os critérios.\n3. Se a resposta estiver incompleta, ambígua ou contraditória, marque \"incorreta\".\n4. \"motivo\": uma frase sobre o que faltou ou o que estava certo, SEM revelar a resposta esperada.\n5. \"acertou\": se incorreta, uma frase curta e específica sobre algo que o aluno JÁ fez certo (ex.: \"Você identificou bem que a variável é numérica\"). Se não houver nada certo, use \"\". Se correta, elogie o PROCESSO do aluno (o que ele fez bem), não a pessoa.\n6. \"pergunta_guia\": se incorreta, UMA pergunta curta, em tom amigável, que leve o aluno a perceber o próprio erro. NUNCA revele a resposta esperada nem números do gabarito. Se correta, use \"\".\n7. \"estado_afetivo\": \"frustrado\" se o aluno demonstra desânimo, irritação ou desistência; \"confuso\" se demonstra não ter entendido; senão \"neutro\". Julgue só pelo texto da resposta.\n8. Responda SOMENTE com JSON, sem texto extra: {\"resultado\": \"correta\" ou \"incorreta\", \"motivo\": \"...\", \"acertou\": \"...\", \"pergunta_guia\": \"...\", \"estado_afetivo\": \"neutro\" ou \"confuso\" ou \"frustrado\"}\n"
 }

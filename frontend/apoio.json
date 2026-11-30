@@ -1,0 +1,501 @@
+{
+ "tutor": {
+  "tutor_nome": "Dado",
+  "acertos": [
+   "Mandou bem!",
+   "Isso aí!",
+   "Boa! Seu raciocínio está no caminho certo.",
+   "Perfeito, foi exatamente isso.",
+   "Muito bem! Dá para ver que você pensou antes de responder."
+  ],
+  "tentativa": [
+   "Quase lá! Errar faz parte de aprender.",
+   "Calma, você está perto. Vamos olhar por outro ângulo.",
+   "Ainda não, mas já deu para ver uma boa parte do caminho."
+  ]
+ },
+ "conceitos": {
+  "1": {
+   "exemplo": {
+    "titulo": "Classificando variáveis",
+    "enunciado": "Uma pesquisa registra: Cidade de origem, Nível de escolaridade (Fundamental, Médio, Superior), Número de filhos e Tempo de viagem até o trabalho (em minutos, ex.: 32,5).",
+    "passos": [
+     "Cidade de origem → é categoria e não tem ordem → qualitativa nominal.",
+     "Escolaridade → é categoria, mas Fundamental < Médio < Superior → qualitativa ordinal.",
+     "Número de filhos → é número obtido por contagem (0, 1, 2…) → quantitativa discreta.",
+     "Tempo de viagem → é número medido, aceita decimais → quantitativa contínua."
+    ],
+    "insight": "Duas perguntas resolvem quase tudo: é categoria ou número? Se categoria, tem ordem? Se número, foi contado ou medido?"
+   },
+   "lacunas": {
+    "texto": "Tipo sanguíneo é uma variável qualitativa {1}, pois as categorias não têm ordem. Já o número de carros em uma garagem é quantitativa {2}, pois vem de uma contagem.",
+    "lacunas": [
+     {
+      "opcoes": [
+       "nominal",
+       "ordinal",
+       "contínua"
+      ],
+      "resposta": "nominal"
+     },
+     {
+      "opcoes": [
+       "discreta",
+       "contínua",
+       "ordinal"
+      ],
+      "resposta": "discreta"
+     }
+    ],
+    "explicacao": "Tipo sanguíneo não tem ordem natural (nominal). Carros são contados: 0, 1, 2… (discreta)."
+   }
+  },
+  "2": {
+   "exemplo": {
+    "titulo": "Montando uma tabela de frequências",
+    "enunciado": "10 pessoas disseram a cor favorita: Azul, Verde, Azul, Azul, Vermelho, Verde, Azul, Vermelho, Azul, Verde.",
+    "passos": [
+     "Conte quantas vezes cada cor aparece (frequência absoluta): Azul = 5, Verde = 3, Vermelho = 2.",
+     "Confira: 5 + 3 + 2 = 10, o total de respostas.",
+     "Divida cada contagem pelo total (frequência relativa): Azul = 5/10 = 50%, Verde = 30%, Vermelho = 20%.",
+     "Confira: as relativas somam 100%."
+    ],
+    "insight": "Absoluta é a contagem; relativa é a contagem dividida pelo total. A soma é um ótimo teste para achar erros."
+   },
+   "lacunas": {
+    "texto": "Em 40 respostas, a categoria X apareceu 10 vezes. Sua frequência absoluta é {1} e sua frequência relativa é {2} %.",
+    "lacunas": [
+     {
+      "opcoes": [
+       "10",
+       "25",
+       "40"
+      ],
+      "resposta": "10"
+     },
+     {
+      "opcoes": [
+       "10",
+       "25",
+       "40"
+      ],
+      "resposta": "25"
+     }
+    ],
+    "explicacao": "Absoluta = a contagem (10). Relativa = 10/40 = 0,25 = 25%."
+   }
+  },
+  "3": {
+   "exemplo": {
+    "titulo": "Média, mediana e moda",
+    "enunciado": "Dados: 3, 5, 5, 9, 13.",
+    "passos": [
+     "Média: some tudo e divida por quantos são: (3+5+5+9+13)/5 = 35/5 = 7.",
+     "Mediana: com os dados em ordem, é o valor do meio: 3, 5, 5, 9, 13 → 5.",
+     "Moda: o valor que mais se repete → 5."
+    ],
+    "insight": "A média é sensível a valores extremos; a mediana, não. Quando os dois se afastam, vale perguntar por quê."
+   },
+   "lacunas": {
+    "texto": "Para os dados 2, 4, 6, 8, 20, a média é {1} e a mediana é {2}. A medida mais puxada pelo valor 20 é a {3}.",
+    "lacunas": [
+     {
+      "opcoes": [
+       "6",
+       "8",
+       "20"
+      ],
+      "resposta": "8"
+     },
+     {
+      "opcoes": [
+       "4",
+       "6",
+       "8"
+      ],
+      "resposta": "6"
+     },
+     {
+      "opcoes": [
+       "média",
+       "mediana"
+      ],
+      "resposta": "média"
+     }
+    ],
+    "explicacao": "Média = 40/5 = 8. Mediana = valor do meio = 6. O 20 puxa a média para cima; a mediana quase não se move."
+   }
+  },
+  "4": {
+   "exemplo": {
+    "titulo": "Lendo e desconfiando de um gráfico de barras",
+    "enunciado": "Dois gráficos mostram as mesmas vendas: Loja X = 50 e Loja Y = 55. No primeiro, o eixo vertical começa em 0. No segundo, começa em 48.",
+    "passos": [
+     "No primeiro, as barras têm alturas quase iguais, o que combina com 50 e 55.",
+     "No segundo, a barra de Y parece várias vezes maior que a de X, porque o eixo foi cortado.",
+     "A barra comunica o valor pelo comprimento. Cortar o eixo distorce essa comparação.",
+     "Conclusão: em gráfico de barras, o eixo deve começar no zero."
+    ],
+    "insight": "Barras são para categorias; como o comprimento é o dado, o eixo precisa partir do zero."
+   },
+   "lacunas": {
+    "texto": "O gráfico de barras é adequado para variáveis {1}. Como o comprimento da barra representa o valor, o eixo vertical deve começar no {2}.",
+    "lacunas": [
+     {
+      "opcoes": [
+       "qualitativas (categorias)",
+       "quantitativas contínuas",
+       "qualquer tipo"
+      ],
+      "resposta": "qualitativas (categorias)"
+     },
+     {
+      "opcoes": [
+       "zero",
+       "menor valor",
+       "valor médio"
+      ],
+      "resposta": "zero"
+     }
+    ],
+    "explicacao": "Barras mostram contagens por categoria. E o comprimento só é honesto se o eixo parte do zero."
+   }
+  },
+  "5": {
+   "exemplo": {
+    "titulo": "Construindo um histograma",
+    "enunciado": "Idades de 8 pessoas: 12, 14, 18, 21, 24, 26, 33, 38. Use classes de amplitude 10: [10,20), [20,30), [30,40).",
+    "passos": [
+     "[10,20): 12, 14 e 18 → 3 pessoas.",
+     "[20,30): 21, 24 e 26 → 3 pessoas.",
+     "[30,40): 33 e 38 → 2 pessoas. Total: 3+3+2 = 8.",
+     "Desenhe uma barra por classe, com altura igual à frequência, e deixe as barras coladas."
+    ],
+    "insight": "As barras ficam coladas porque a variável é numérica e as classes são intervalos contínuos, sem buracos entre elas."
+   },
+   "lacunas": {
+    "texto": "No histograma, cada barra representa uma {1} de valores e sua altura mostra a {2}. As barras ficam coladas porque a variável é {3}.",
+    "lacunas": [
+     {
+      "opcoes": [
+       "classe (intervalo)",
+       "categoria",
+       "pessoa"
+      ],
+      "resposta": "classe (intervalo)"
+     },
+     {
+      "opcoes": [
+       "frequência",
+       "média",
+       "mediana"
+      ],
+      "resposta": "frequência"
+     },
+     {
+      "opcoes": [
+       "quantitativa",
+       "qualitativa nominal",
+       "qualitativa ordinal"
+      ],
+      "resposta": "quantitativa"
+     }
+    ],
+    "explicacao": "Cada barra é um intervalo (classe); a altura é a frequência; e como a variável é quantitativa, os intervalos se encostam."
+   }
+  },
+  "6": {
+   "exemplo": {
+    "titulo": "Dispersão: mesma média, histórias diferentes",
+    "enunciado": "Turma A: 6, 6, 6, 6, 6. Turma B: 2, 4, 6, 8, 10. As duas têm média 6.",
+    "passos": [
+     "Amplitude = maior − menor. Turma A: 6 − 6 = 0. Turma B: 10 − 2 = 8.",
+     "Na Turma A ninguém se afasta da média, então o desvio-padrão é 0.",
+     "Na Turma B os valores se espalham ao redor de 6, então o desvio-padrão é maior que 0.",
+     "Conclusão: a média sozinha esconde a variação; a dispersão diz o quanto os dados se espalham."
+    ],
+    "insight": "Desvio-padrão pequeno = dados juntos da média. Grande = dados espalhados."
+   },
+   "lacunas": {
+    "texto": "As notas 5, 5, 5, 5 têm amplitude {1} e desvio-padrão {2}. Já as notas 1, 5, 9 têm amplitude {3}.",
+    "lacunas": [
+     {
+      "opcoes": [
+       "0",
+       "4",
+       "5"
+      ],
+      "resposta": "0"
+     },
+     {
+      "opcoes": [
+       "0",
+       "1",
+       "5"
+      ],
+      "resposta": "0"
+     },
+     {
+      "opcoes": [
+       "8",
+       "9",
+       "5"
+      ],
+      "resposta": "8"
+     }
+    ],
+    "explicacao": "Se todos os valores são iguais, não há variação: amplitude 0 e desvio-padrão 0. Em 1, 5, 9: 9 − 1 = 8."
+   }
+  },
+  "7": {
+   "exemplo": {
+    "titulo": "Quartis e boxplot",
+    "enunciado": "Dados: 1, 3, 5, 7, 9, 11, 13 (já em ordem).",
+    "passos": [
+     "Mediana (Q2): o valor do meio → 7.",
+     "Q1: mediana da metade inferior (1, 3, 5) → 3.",
+     "Q3: mediana da metade superior (9, 11, 13) → 11.",
+     "IQR = Q3 − Q1 = 11 − 3 = 8. A caixa do boxplot vai de 3 a 11, com uma linha em 7."
+    ],
+    "insight": "A caixa contém os 50% do meio dos dados. O tamanho da caixa (IQR) mede a variabilidade sem ser puxado por extremos."
+   },
+   "lacunas": {
+    "texto": "Para os dados 2, 4, 6, 8, 10, 12, a mediana é {1}, o Q1 é {2} e o IQR é {3}. (Q1 e Q3 são as medianas das metades inferior e superior.)",
+    "lacunas": [
+     {
+      "opcoes": [
+       "6",
+       "7",
+       "8"
+      ],
+      "resposta": "7"
+     },
+     {
+      "opcoes": [
+       "3",
+       "4",
+       "5"
+      ],
+      "resposta": "4"
+     },
+     {
+      "opcoes": [
+       "6",
+       "8",
+       "10"
+      ],
+      "resposta": "6"
+     }
+    ],
+    "explicacao": "Mediana = (6+8)/2 = 7. Metade inferior 2, 4, 6 → Q1 = 4. Metade superior 8, 10, 12 → Q3 = 10. IQR = 10 − 4 = 6."
+   }
+  },
+  "8": {
+   "exemplo": {
+    "titulo": "Lendo a assimetria",
+    "enunciado": "Histograma do tempo de entrega de pedidos: o pico está nos tempos curtos e há uma cauda longa para os tempos longos (à direita). Média = 18 min, mediana = 12 min.",
+    "passos": [
+     "Onde está o pico? À esquerda, nos tempos curtos.",
+     "Para que lado vai a cauda longa? Para a direita → assimétrica à direita.",
+     "A cauda puxa a média na sua direção, então média (18) > mediana (12).",
+     "Conclusão: a média vai para onde a cauda aponta."
+    ],
+    "insight": "Regra prática: cauda à direita → média > mediana. Cauda à esquerda → média < mediana. Simétrica → média ≈ mediana."
+   },
+   "lacunas": {
+    "texto": "Se a cauda longa do histograma aponta para a esquerda, a distribuição é assimétrica à {1} e a média tende a ser {2} que a mediana.",
+    "lacunas": [
+     {
+      "opcoes": [
+       "esquerda",
+       "direita",
+       "simétrica"
+      ],
+      "resposta": "esquerda"
+     },
+     {
+      "opcoes": [
+       "menor",
+       "maior",
+       "igual"
+      ],
+      "resposta": "menor"
+     }
+    ],
+    "explicacao": "A assimetria leva o nome do lado da cauda. A cauda puxa a média na mesma direção, então ela fica menor que a mediana."
+   }
+  },
+  "9": {
+   "exemplo": {
+    "titulo": "Regra de 1,5×IQR",
+    "enunciado": "Um boxplot tem Q1 = 10 e Q3 = 20. Existem valores 30 e 50. Algum é outlier?",
+    "passos": [
+     "IQR = Q3 − Q1 = 20 − 10 = 10.",
+     "Limite inferior: Q1 − 1,5×IQR = 10 − 15 = −5. Limite superior: Q3 + 1,5×IQR = 20 + 15 = 35.",
+     "30 está dentro de [−5; 35] → não é outlier. 50 passa de 35 → é outlier.",
+     "Outlier não é sinônimo de erro: primeiro investigue de onde veio o valor."
+    ],
+    "insight": "Outlier é um valor atípico segundo uma regra. Pode ser erro, mas pode ser um caso real e importante."
+   },
+   "lacunas": {
+    "texto": "Com Q1 = 12 e Q3 = 20, o IQR vale {1}. O limite superior (Q3 + 1,5×IQR) é {2}. Um valor 40 seria um {3}.",
+    "lacunas": [
+     {
+      "opcoes": [
+       "8",
+       "16",
+       "32"
+      ],
+      "resposta": "8"
+     },
+     {
+      "opcoes": [
+       "28",
+       "30",
+       "32"
+      ],
+      "resposta": "32"
+     },
+     {
+      "opcoes": [
+       "outlier (valor atípico)",
+       "valor normal",
+       "erro de digitação"
+      ],
+      "resposta": "outlier (valor atípico)"
+     }
+    ],
+    "explicacao": "IQR = 20 − 12 = 8. Limite = 20 + 1,5×8 = 32. 40 > 32, então é atípico. Só se saberia se é erro depois de investigar."
+   }
+  },
+  "10": {
+   "exemplo": {
+    "titulo": "Qual gráfico para qual pergunta?",
+    "enunciado": "(a) Tipo de transporte de 200 pessoas. (b) Ver a forma da distribuição do tempo de entrega de 500 pedidos. (c) Comparar mediana e outliers do salário em 3 setores.",
+    "passos": [
+     "Primeiro pergunte: que tipo de variável é? Depois: o que eu quero mostrar?",
+     "(a) Transporte é qualitativa e quero contar categorias → gráfico de barras.",
+     "(b) Tempo é quantitativa contínua e quero a forma → histograma.",
+     "(c) Quero resumo (mediana, quartis) e outliers por grupo → boxplots lado a lado."
+    ],
+    "insight": "O tipo de variável restringe as opções; o objetivo da pergunta decide entre elas."
+   },
+   "lacunas": {
+    "texto": "Para ver a forma da distribuição de uma variável contínua, use o {1}. Para comparar medianas e outliers entre grupos, use o {2}. Para contar categorias, use o {3}.",
+    "lacunas": [
+     {
+      "opcoes": [
+       "histograma",
+       "boxplot",
+       "gráfico de barras"
+      ],
+      "resposta": "histograma"
+     },
+     {
+      "opcoes": [
+       "histograma",
+       "boxplot",
+       "gráfico de barras"
+      ],
+      "resposta": "boxplot"
+     },
+     {
+      "opcoes": [
+       "histograma",
+       "boxplot",
+       "gráfico de barras"
+      ],
+      "resposta": "gráfico de barras"
+     }
+    ],
+    "explicacao": "Histograma = forma de dados numéricos. Boxplot = resumo e outliers, ótimo para comparar grupos. Barras = categorias."
+   }
+  },
+  "11": {
+   "exemplo": {
+    "titulo": "Lendo um gráfico de dispersão",
+    "enunciado": "Pares (horas de estudo, nota): (1; 4), (2; 5), (3; 6), (4; 8).",
+    "passos": [
+     "Cada ponto é uma pessoa: x = horas, y = nota.",
+     "Conforme x aumenta, y também aumenta → correlação positiva.",
+     "Os pontos quase formam uma reta → relação linear forte (r perto de +1).",
+     "Se y diminuísse quando x aumenta, seria negativa. Sem padrão claro, r perto de 0."
+    ],
+    "insight": "r vai de −1 a +1. O sinal dá a direção; o valor absoluto dá a força. E r mede apenas relações lineares."
+   },
+   "lacunas": {
+    "texto": "Se, conforme x aumenta, y diminui, a correlação é {1}. Um r = −0,9 indica relação linear {2}. Um r próximo de 0 indica ausência de relação {3}.",
+    "lacunas": [
+     {
+      "opcoes": [
+       "negativa",
+       "positiva",
+       "nula"
+      ],
+      "resposta": "negativa"
+     },
+     {
+      "opcoes": [
+       "forte",
+       "fraca",
+       "nula"
+      ],
+      "resposta": "forte"
+     },
+     {
+      "opcoes": [
+       "linear",
+       "de qualquer tipo",
+       "causal"
+      ],
+      "resposta": "linear"
+     }
+    ],
+    "explicacao": "Uma sobe e a outra desce: negativa. 0,9 é perto de 1: forte. E r perto de 0 só descarta relação em linha reta; pode existir uma curva."
+   }
+  },
+  "12": {
+   "exemplo": {
+    "titulo": "Correlação não é causalidade",
+    "enunciado": "Em uma escola, crianças com sapatos maiores têm notas de leitura mais altas (r alto). Isso significa que sapato grande faz ler melhor?",
+    "passos": [
+     "Há correlação? Sim, as duas variáveis andam juntas.",
+     "Uma causa a outra? Não faz sentido: calçar 36 em vez de 30 não ensina ninguém a ler.",
+     "Procure uma terceira variável: a idade. Crianças mais velhas têm pé maior e leem melhor.",
+     "Conclusão: correlação sugere uma hipótese; para afirmar causa, é preciso controlar variáveis confundidoras ou fazer experimento."
+    ],
+    "insight": "Antes de dizer 'A causa B', pergunte: dá para ser coincidência? B causa A? Existe uma terceira variável causando as duas?"
+   },
+   "lacunas": {
+    "texto": "A existência de correlação {1} prova que uma variável causa a outra. Uma terceira variável que influencia as duas é chamada de variável {2}. Para investigar causa, o melhor caminho é um {3} controlado.",
+    "lacunas": [
+     {
+      "opcoes": [
+       "não",
+       "sempre",
+       "quase sempre"
+      ],
+      "resposta": "não"
+     },
+     {
+      "opcoes": [
+       "confundidora",
+       "dependente",
+       "categórica"
+      ],
+      "resposta": "confundidora"
+     },
+     {
+      "opcoes": [
+       "experimento",
+       "histograma",
+       "boxplot"
+      ],
+      "resposta": "experimento"
+     }
+    ],
+    "explicacao": "Correlação não prova causa. A terceira variável é a confundidora (a idade, no exemplo). E o experimento controlado é a melhor forma de testar causa."
+   }
+  }
+ }
+}

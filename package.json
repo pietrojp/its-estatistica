@@ -1,10 +1,13 @@
 {
   "name": "its-estatistica",
   "version": "1.0.0",
-  "description": "",
+  "description": "ITS de Estatística Descritiva e EDA, com o tutor Dado",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/server.js",
+    "test": "node src/testStudentModel.js",
+    "simular": "node src/simularCenarios.js",
+    "teste-ia": "node src/testTutor.js"
   },
   "repository": {
     "type": "git",
